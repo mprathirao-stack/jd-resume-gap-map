@@ -1,9 +1,9 @@
 # Runs the project's check on GitHub for every push and pull request:
-# lint (Biome), types (tsgo), unit tests (bun test) and a production build.
+# lint (Biome), types (tsgo), unit tests (bun test), a production build, then the browser tests.
 # The result shows as a green tick or red cross next to each commit.
 #
-# The browser tests (`bun run test:e2e`) are not run here: they start the dev server, which
-# connects to Workers AI on Cloudflare and so needs a Cloudflare login. Run them locally.
+# The settings file sets AI_MODE=recorded, so the browser tests replay the sample's recorded AI
+# answer: no Cloudflare login and no AI needed.
 name: check
 on:
   push:
@@ -30,3 +30,5 @@ jobs:
         run: cp .dev.vars.example .dev.vars
       - name: Check
         run: bun run check
+      - name: End-to-end tests
+        run: bun run test:e2e

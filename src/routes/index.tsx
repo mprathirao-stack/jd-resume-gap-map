@@ -1,25 +1,70 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Landing } from "#/components/site/landing";
-import { getGreeting } from "#/server/greeting";
+import { useServerFn } from "@tanstack/react-start";
+import { useState } from "react";
+import { AnalyzeForm } from "#/components/app/analyze-form";
+import { Results } from "#/components/app/results";
+import { ResultsSkeleton } from "#/components/app/results-skeleton";
+import { Eyebrow } from "#/components/site/eyebrow";
+import { analyzeFit, type FitResult } from "#/server/analyze";
 
 export const Route = createFileRoute("/")({
-	// The loader runs on the server for the first page load, so the HTML arrives already filled in.
-	loader: () => getGreeting({ data: { name: "world" } }),
+	head: () => ({ meta: [{ title: "JD to Résumé Gap Map" }] }),
 	component: Home,
 });
 
+type State =
+	| { status: "idle" }
+	| { status: "pending" }
+	| { status: "error"; message: string }
+	| { status: "done"; result: FitResult };
+
 function Home() {
-	const { message, renderedAt } = Route.useLoaderData();
+	const analyze = useServerFn(analyzeFit);
+	const [state, setState] = useState<State>({ status: "idle" });
+
 	return (
-		<Landing
-			message={message}
-			description="Paste a job description and a résumé to see which requirements are covered, partly covered or missing, with the evidence for each."
-			footnote={
-				<>
-					Rendered on the server at <time dateTime={renderedAt}>{renderedAt}</time>. Edit
-					src/routes/index.tsx.
-				</>
-			}
-		/>
+		<div className="mx-auto max-w-6xl space-y-12 px-6 py-14 md:py-20">
+			<header className="max-w-3xl">
+				<Eyebrow>Job fit, with evidence</Eyebrow>
+				<h1 className="mt-4 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl lg:text-[3.5rem]">
+					See what a job asks for, and where the résumé proves it
+				</h1>
+				<p className="mt-5 max-w-2xl text-lg text-muted-foreground leading-relaxed md:text-xl">
+					An AI lists the posting's requirements and suggests a match for each. Then the code checks that
+					every quote really is in the résumé, and scores the fit itself.
+				</p>
+			</header>
+
+			<AnalyzeForm
+				pending={state.status === "pending"}
+				onAnalyze={async (input) => {
+					setState({ status: "pending" });
+					try {
+						setState({ status: "done", result: await analyze({ data: input }) });
+					} catch (error) {
+						setState({
+							status: "error",
+							message: error instanceof Error ? error.message : "Something went wrong. Please try again.",
+						});
+					}
+				}}
+			/>
+
+			<div aria-live="polite">
+				{state.status === "pending" && (
+					<>
+						<p className="sr-only">Analyzing. This can take up to a minute.</p>
+						<ResultsSkeleton />
+					</>
+				)}
+				{state.status === "error" && (
+					<div role="alert" className="rounded-3xl border border-destructive/40 bg-destructive/5 p-6">
+						<p className="font-semibold">The analysis didn't finish</p>
+						<p className="mt-1 text-muted-foreground text-sm">{state.message}</p>
+					</div>
+				)}
+				{state.status === "done" && <Results result={state.result} />}
+			</div>
+		</div>
 	);
 }
