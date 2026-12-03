@@ -1,2 +1,13 @@
-# Copy this file to .dev.vars for local secrets. .dev.vars is git-ignored; this file is not,
-# so never put a real secret here. Production secrets are set with `cf`.
+# Copy this file to .dev.vars (git-ignored) for local settings. Never put a real secret in this file.
+#
+# Where the AI answers come from:
+#   recorded   (default here) replays a real answer recorded for the sample: no AI, no login,
+#              but only the sample can be analyzed
+#   openai     any OpenAI-compatible server, e.g. a local vLLM or Ollama serving Gemma 4
+#   workers-ai Cloudflare Workers AI, as in production (run `cf auth login` once)
+AI_MODE=recorded
+
+# For AI_MODE=openai:
+OPENAI_BASE_URL=
+OPENAI_MODEL=
+OPENAI_API_KEY=
