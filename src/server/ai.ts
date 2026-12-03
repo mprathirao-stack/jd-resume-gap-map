@@ -1,6 +1,15 @@
 import { env } from "cloudflare:workers";
-import { z } from "zod";
-import type { AskJson } from "#/lib/analyze";
+import {
+	type AiMode,
+	answerText,
+	chatRequest,
+	isSampleInput,
+	makeOpenAiAsker,
+	parseAiSettings,
+	recordedAsker,
+} from "#/lib/ai-providers";
+import { AnalysisError, type AnalyzeInput, type AskJson } from "#/lib/analyze";
+import { SAMPLE_ANSWERS } from "#/lib/sample-answers";
 
 // Only import this file from inside a server function's handler (with `await import(...)`):
 // it talks to Cloudflare and must not reach the browser bundle.
@@ -8,27 +17,41 @@ import type { AskJson } from "#/lib/analyze";
 /** Cloudflare-hosted open model (Gemma 4, Apache-2.0) with JSON-schema output. */
 export const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
-/** The part of a chat-completions answer we use. Checked like any outside input. */
-const ChatAnswer = z.object({
-	choices: z
-		.array(
-			z.object({ message: z.object({ content: z.union([z.string(), z.record(z.string(), z.unknown())]) }) }),
-		)
-		.min(1),
-});
-
 /** Ask Workers AI a question whose answer must be JSON in the given shape; returns the raw JSON text. */
-export const askWorkersAi: AskJson = async ({ system, user, name, schema }) => {
-	const raw: unknown = await env.AI.run(MODEL, {
-		messages: [
-			{ role: "system", content: system },
-			{ role: "user", content: user },
-		],
-		response_format: { type: "json_schema", json_schema: { name, schema, strict: true } },
-		max_tokens: 4096,
-		temperature: 0,
+const askWorkersAi: AskJson = async (question) => answerText(await env.AI.run(MODEL, chatRequest(question)));
+
+/** Where an analysis's answers came from, shown on the page so a recorded answer is never passed off as live. */
+export type AiSource = { mode: AiMode; model: string; recordedOn?: string };
+
+/** Pick the AI from the settings (`AI_MODE` in `.dev.vars`; unset in production means Workers AI). */
+export function chooseAi(input: AnalyzeInput): { ask: AskJson; source: AiSource } {
+	const settings = parseAiSettings({
+		AI_MODE: Reflect.get(env, "AI_MODE"),
+		OPENAI_BASE_URL: Reflect.get(env, "OPENAI_BASE_URL"),
+		OPENAI_MODEL: Reflect.get(env, "OPENAI_MODEL"),
+		OPENAI_API_KEY: Reflect.get(env, "OPENAI_API_KEY"),
 	});
-	const content = ChatAnswer.parse(raw).choices[0]?.message.content;
-	if (content === undefined) throw new Error("Workers AI returned no choices");
-	return typeof content === "string" ? content : JSON.stringify(content);
-};
+	switch (settings.AI_MODE) {
+		case "workers-ai":
+			return { ask: askWorkersAi, source: { mode: "workers-ai", model: MODEL } };
+		case "openai":
+			return {
+				ask: makeOpenAiAsker({
+					baseUrl: settings.OPENAI_BASE_URL,
+					model: settings.OPENAI_MODEL,
+					apiKey: settings.OPENAI_API_KEY,
+				}),
+				source: { mode: "openai", model: settings.OPENAI_MODEL },
+			};
+		case "recorded":
+			if (!isSampleInput(input)) {
+				throw new AnalysisError(
+					"This copy runs offline, so it can only analyze the sample. Click “Try the sample”, or connect an AI (see the README).",
+				);
+			}
+			return {
+				ask: recordedAsker(SAMPLE_ANSWERS.answers),
+				source: { mode: "recorded", model: SAMPLE_ANSWERS.model, recordedOn: SAMPLE_ANSWERS.recordedOn },
+			};
+	}
+}

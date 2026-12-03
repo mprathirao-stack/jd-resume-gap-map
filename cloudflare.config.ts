@@ -12,6 +12,12 @@ export default defineConfig({
 		env: {
 			// Workers AI: Cloudflare-hosted models. Runs remotely even in `bun run dev`.
 			AI: bindings.ai(),
+			// Where the AI answers come from. Production uses Workers AI; `.dev.vars` overrides these
+			// on a laptop (recorded sample, or an OpenAI-compatible server). See .dev.vars.example.
+			AI_MODE: bindings.secret(),
+			OPENAI_BASE_URL: bindings.secret(),
+			OPENAI_MODEL: bindings.secret(),
+			OPENAI_API_KEY: bindings.secret(),
 		},
 	},
 });
