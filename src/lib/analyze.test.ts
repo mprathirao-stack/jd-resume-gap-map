@@ -29,7 +29,13 @@ describe("AnalyzeInput", () => {
 
 	it("rejects text too short to analyze or too long for the demo", () => {
 		expect(AnalyzeInput.safeParse({ ...input, resume: "hi" }).success).toBe(false);
-		expect(AnalyzeInput.safeParse({ ...input, jobDescription: "x".repeat(20_001) }).success).toBe(false);
+		const long = AnalyzeInput.safeParse({ ...input, jobDescription: "x".repeat(20_001) });
+		expect(long.error?.issues[0]?.message).toBe(
+			"The job description is over 20,000 characters. Paste just the responsibilities and qualifications.",
+		);
+		expect(AnalyzeInput.safeParse({ ...input, resume: "x".repeat(20_001) }).error?.issues[0]?.message).toBe(
+			"The résumé is over 20,000 characters. Paste just the most recent roles.",
+		);
 	});
 });
 

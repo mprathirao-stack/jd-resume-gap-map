@@ -9,7 +9,7 @@ Add the live link once it is deployed.
 
 > Built an open-source job-description-to-résumé gap analyzer (TypeScript, Cloudflare Workers AI)
 > where the AI extracts requirements and proposes matches, and code verifies every quoted piece of
-> evidence and computes an explainable score; 40 unit tests and 12 browser tests in CI.
+> evidence and computes an explainable score; 47 unit tests and 12 browser tests in CI.
 
 **Longer (projects section):**
 
@@ -18,7 +18,8 @@ Add the live link once it is deployed.
 >   nice-to-have requirements, and deterministic code verifies each quoted line against the
 >   résumé, downgrading invented evidence to a gap.
 > - Treated model output as untrusted input: JSON-schema responses validated with zod, clear
->   errors instead of guessed defaults, and input caps to bound a public demo's AI cost.
+>   errors instead of guessed defaults, and input caps plus a per-visitor rate limit to bound a
+>   public demo's AI cost.
 > - Made the score explainable (published weights for must/nice and covered/partly/gap) and
 >   tested the full analysis with a stand-in AI covering good, invented and malformed answers.
 > - Built the results page (requirement, rating, verified quote, score, what to add) with an

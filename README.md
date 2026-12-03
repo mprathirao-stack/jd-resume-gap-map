@@ -39,7 +39,7 @@ AI feature.
 | **The model's answers are validated like any outside input** (zod schemas, JSON-schema output)                                                                                                           | A malformed answer becomes a clear error, never a guessed default.                                                                                                        | Occasionally the visitor sees "please try again" instead of a partial result.                                                            |
 | **A score anyone can recompute**: must-haves count 2, nice-to-haves 1; covered earns full credit, partly half, gap nothing                                                                               | A hiring manager can check the number by hand and argue with the weights.                                                                                                 | Simpler than a learned model; it can't tell a critical must-have from a routine one.                                                     |
 | **Three ways to get the AI's answers** (`AI_MODE`): Workers AI in production, any OpenAI-compatible server (a local vLLM or Ollama running the same open model), or a **recorded** answer for the sample | Anyone can clone and run it in a minute with no account, CI can run the browser tests with no AI, and development costs nothing. The page always says which one answered. | The recorded mode can only analyze the sample, and its answer is from one day's run of the model.                                        |
-| **Cost guardrails for a public demo**: both inputs capped at 20,000 characters, at most 20 requirements                                                                                                  | A free demo shouldn't let one visitor drain the AI allowance.                                                                                                             | Very long postings get cut short.                                                                                                        |
+| **Cost guardrails for a public demo**: both inputs capped at 20,000 characters, at most 20 requirements, 5 live analyses a minute per visitor                                                            | A free demo shouldn't let one visitor drain the AI allowance.                                                                                                             | Very long postings get cut short.                                                                                                        |
 
 Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
 
@@ -50,7 +50,7 @@ Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
   check the rating, the 0-100 score and the advice each time.
 - **Invented evidence never counts:** a test gives the analysis a quote the résumé doesn't contain
   ("Owned the risk register for 9 programs") and checks it becomes a gap marked _unverified_.
-- **Quality:** 40 unit tests (PDF reading, quote verification, scoring, the analysis, the AI settings and
+- **Quality:** 47 unit tests (the rate limit and error messages, PDF reading, quote verification, scoring, the analysis, the AI settings and
   clients, and the recorded sample replayed through the real checks), Biome lint, strict types, a
   production build and the browser tests, all run in CI on every push.
 - **Real model runs (Gemma 4 26B-A4B, the open model Workers AI serves):** on the sample, every
@@ -126,6 +126,9 @@ job description ──▶ AI: list the requirements ──▶ AI: rate each one 
   "Upload a PDF" reads the résumé's text in the browser with [unpdf](https://github.com/unjs/unpdf)
   (MIT, Mozilla's PDF.js), so the file never leaves the visitor's machine. Scans, damaged files and
   other file types each get a plain explanation.
+- **[`src/lib/guardrails.ts`](src/lib/guardrails.ts)**: the per-visitor rate limit (5 live analyses a
+  minute, keyed on a hash of the visitor's address, never the address) and the plain messages shown
+  when the AI can't answer.
 - **[`scripts/record-sample.ts`](scripts/record-sample.ts)**: re-records the sample's answer from
   any OpenAI-compatible server into [`src/lib/sample-answers.ts`](src/lib/sample-answers.ts).
 - **[`src/lib/samples.ts`](src/lib/samples.ts)**: the fictional sample, with a test that keeps it
@@ -133,8 +136,7 @@ job description ──▶ AI: list the requirements ──▶ AI: rate each one 
 
 ## What's next
 
-See [`docs/roadmap.md`](docs/roadmap.md): a per-visitor rate limit,
-then a hosted demo on Cloudflare, and measuring how often real quotes pass verification.
+See [`docs/roadmap.md`](docs/roadmap.md): a hosted demo on Cloudflare, and measuring how often real quotes pass verification.
 
 <img src="docs/img/results-dark.png" alt="The results in dark mode: the coverage score, what to add, and the requirement-by-requirement table" width="70%">
 
