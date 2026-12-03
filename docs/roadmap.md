@@ -1,5 +1,7 @@
 # Roadmap
 
+Progress is tracked on GitHub: [milestones](https://github.com/mprathirao-stack/jd-resume-gap-map/milestones?state=all) for each stage below, and [issues](https://github.com/mprathirao-stack/jd-resume-gap-map/issues) for the work in each.
+
 | Milestone       | What                                                                                                                                                | Status |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | M1. Engine      | Shapes and scoring, quote verification, fictional sample, the two-step AI analysis with a fake AI in tests                                          | Done   |
