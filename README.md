@@ -62,7 +62,7 @@ Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
   the score, the quotes, the advice, PDF upload and the error messages, and run axe accessibility checks in
   light and dark mode with the results showing.
 
-The "Try a sample" inputs ([`src/lib/samples.ts`](src/lib/samples.ts)) are **fictional**: a made-up
+The "Try the sample" inputs ([`src/lib/samples.ts`](src/lib/samples.ts)) are **fictional**: a made-up
 candidate, made-up employers and a made-up insurer's job posting, designed so the sample shows all
 three ratings.
 
@@ -94,15 +94,17 @@ the browser tests (the first time on Linux ARM, run `bunx playwright install chr
 
 ## How it works
 
-```
-job description ──▶ AI: list the requirements ──▶ AI: rate each one + quote the résumé
-                     (must / nice)                  (covered / partly / gap)
-                                                              │
-                                          zod: is the answer the right shape?
-                                                              │
-                                          code: is each quote really in the résumé?
-                                                              │
-                                          code: score 0-100 + "what to add" list
+```mermaid
+flowchart LR
+    JD["Job description"] --> A1["AI: list the<br/>requirements<br/>must / nice"]
+    A1 --> A2["AI: rate each one<br/>and quote the résumé"]
+    CV["Résumé"] --> A2
+    A2 --> Z["zod: is the answer<br/>the right shape?"]
+    Z --> Q["code: is each quote<br/>really in the résumé?"]
+    Q -->|yes| K["Keep the AI's rating"]
+    Q -->|no| GAP["Mark it a gap,<br/>quote dropped"]
+    K --> S["code: score 0-100<br/>and what to add"]
+    GAP --> S
 ```
 
 - **[`src/lib/gap.ts`](src/lib/gap.ts)**: the shapes (requirement, the AI's proposed match, the
