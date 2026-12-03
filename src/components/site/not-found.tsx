@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { Backdrop } from "#/components/site/backdrop";
 import { Eyebrow } from "#/components/site/eyebrow";
 import { Button } from "#/components/ui/button";
 
@@ -8,7 +7,6 @@ import { Button } from "#/components/ui/button";
 export function NotFound() {
 	return (
 		<section className="relative isolate overflow-hidden px-6 py-32 text-center">
-			<Backdrop variant="grid" />
 			<Eyebrow>Error 404</Eyebrow>
 			<h1 className="mt-4 text-balance font-medium text-4xl tracking-tight md:text-5xl">
 				This page doesn't exist
