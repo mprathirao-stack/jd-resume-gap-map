@@ -1,7 +1,7 @@
 # Résumé and LinkedIn text
 
 Every number below comes from this repository's code and tests. The sample data is fictional.
-Update the counts when the page (M2) ships, and add the live link once it is deployed.
+Add the live link once it is deployed.
 
 ## Résumé bullet
 
@@ -9,7 +9,7 @@ Update the counts when the page (M2) ships, and add the live link once it is dep
 
 > Built an open-source job-description-to-résumé gap analyzer (TypeScript, Cloudflare Workers AI)
 > where the AI extracts requirements and proposes matches, and code verifies every quoted piece of
-> evidence and computes an explainable score; 26 unit tests in CI.
+> evidence and computes an explainable score; 33 unit tests and 9 browser tests in CI.
 
 **Longer (projects section):**
 
@@ -21,6 +21,9 @@ Update the counts when the page (M2) ships, and add the live link once it is dep
 >   errors instead of guessed defaults, and input caps to bound a public demo's AI cost.
 > - Made the score explainable (published weights for must/nice and covered/partly/gap) and
 >   tested the full analysis with a stand-in AI covering good, invented and malformed answers.
+> - Built the results page (requirement, rating, verified quote, score, what to add) with an
+>   offline mode that replays a recorded model answer, so the app runs on a fresh clone and its
+>   browser and accessibility tests run in CI with no AI or account.
 
 ## LinkedIn "Featured" blurb
 
@@ -29,4 +32,4 @@ Update the counts when the page (M2) ships, and add the live link once it is dep
 > map where the AI reads the job posting and proposes matches, and plain code checks every quote
 > against the résumé before it counts. Each requirement comes back covered, partly or gap, with
 > the line that proves it and a score anyone can recompute. TypeScript on Cloudflare Workers AI,
-> with automated tests; work in progress.
+> with automated browser and accessibility tests.

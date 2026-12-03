@@ -8,10 +8,11 @@ Paste a job description and a résumé, and see every requirement rated **covere
 **gap**, each backed by a line from the résumé that the code has checked is really there. Built for
 job seekers tailoring an application, and for recruiters screening against a posting.
 
-> **Status: work in progress.** The analysis engine (AI extraction, quote verification, scoring and
-> advice) is built and tested. The web page that puts it in front of people is the next milestone;
-> today the app still serves a placeholder home page, so there is no screenshot or live demo yet.
-> See [`docs/roadmap.md`](docs/roadmap.md).
+![The fictional sample analyzed: 9 requirements, 4 covered, 2 partly, 3 gaps, a coverage score of 64 out of 100, and each rating backed by a quote checked against the résumé](docs/img/app.png)
+
+**Try it:** run it locally in 60 seconds with the commands [below](#run-it-in-60-seconds). It works
+offline out of the box, by replaying a real model answer for the built-in sample; point it at an
+AI to analyze your own text. A hosted demo is on the [roadmap](docs/roadmap.md).
 
 ## Why I built this
 
@@ -31,13 +32,14 @@ AI feature.
 
 ## What I decided
 
-| Decision                                                                                                                   | Why                                                                                                                                    | Trade-off                                                                                                                                |
-| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **AI reads, code judges**                                                                                                  | The model is good at turning a messy posting into a clean list; it is not trustworthy as the final judge of evidence.                  | Two model calls per analysis instead of one.                                                                                             |
-| **Every quote is verified against the résumé** (ignoring case, spacing, bullets and dash styles; at least 8 characters)    | A rating whose quote isn't in the résumé is downgraded to _gap_ and marked "unverified", so a made-up quote can never raise the score. | A real match the model paraphrased instead of copying is lost; the advice list flags it as "unclear" so the person can make it explicit. |
-| **The model's answers are validated like any outside input** (zod schemas, JSON-schema output)                             | A malformed answer becomes a clear error, never a guessed default.                                                                     | Occasionally the visitor sees "please try again" instead of a partial result.                                                            |
-| **A score anyone can recompute**: must-haves count 2, nice-to-haves 1; covered earns full credit, partly half, gap nothing | A hiring manager can check the number by hand and argue with the weights.                                                              | Simpler than a learned model; it can't tell a critical must-have from a routine one.                                                     |
-| **Cost guardrails for a public demo**: both inputs capped at 20,000 characters, at most 20 requirements                    | A free demo shouldn't let one visitor drain the AI allowance.                                                                          | Very long postings get cut short.                                                                                                        |
+| Decision                                                                                                                                                                                                 | Why                                                                                                                                                                       | Trade-off                                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **AI reads, code judges**                                                                                                                                                                                | The model is good at turning a messy posting into a clean list; it is not trustworthy as the final judge of evidence.                                                     | Two model calls per analysis instead of one.                                                                                             |
+| **Every quote is verified against the résumé** (ignoring case, spacing, bullets and dash styles; at least 8 characters)                                                                                  | A rating whose quote isn't in the résumé is downgraded to _gap_ and marked "unverified", so a made-up quote can never raise the score.                                    | A real match the model paraphrased instead of copying is lost; the advice list flags it as "unclear" so the person can make it explicit. |
+| **The model's answers are validated like any outside input** (zod schemas, JSON-schema output)                                                                                                           | A malformed answer becomes a clear error, never a guessed default.                                                                                                        | Occasionally the visitor sees "please try again" instead of a partial result.                                                            |
+| **A score anyone can recompute**: must-haves count 2, nice-to-haves 1; covered earns full credit, partly half, gap nothing                                                                               | A hiring manager can check the number by hand and argue with the weights.                                                                                                 | Simpler than a learned model; it can't tell a critical must-have from a routine one.                                                     |
+| **Three ways to get the AI's answers** (`AI_MODE`): Workers AI in production, any OpenAI-compatible server (a local vLLM or Ollama running the same open model), or a **recorded** answer for the sample | Anyone can clone and run it in a minute with no account, CI can run the browser tests with no AI, and development costs nothing. The page always says which one answered. | The recorded mode can only analyze the sample, and its answer is from one day's run of the model.                                        |
+| **Cost guardrails for a public demo**: both inputs capped at 20,000 characters, at most 20 requirements                                                                                                  | A free demo shouldn't let one visitor drain the AI allowance.                                                                                                             | Very long postings get cut short.                                                                                                        |
 
 Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
 
@@ -48,11 +50,17 @@ Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
   check the rating, the 0-100 score and the advice each time.
 - **Invented evidence never counts:** a test gives the analysis a quote the résumé doesn't contain
   ("Owned the risk register for 9 programs") and checks it becomes a gap marked _unverified_.
-- **Quality:** 26 unit tests (21 on the gap-map logic: quote verification, scoring, the analysis
-  and the sample), Biome lint, strict types and a production build, run by `bun run check` and in
-  CI on every push.
-- **Not yet measured:** how often the real model's quotes pass verification. That needs the page
-  and real runs; it is the first number the next milestone should report.
+- **Quality:** 33 unit tests (quote verification, scoring, the analysis, the AI settings and
+  clients, and the recorded sample replayed through the real checks), Biome lint, strict types, a
+  production build and the browser tests, all run in CI on every push.
+- **Real model runs (Gemma 4 26B-A4B, the open model Workers AI serves):** on the sample, every
+  quote the model offered was found in the résumé (6 of 6), for a score of 64. Adding one fictional
+  line about a Kubernetes pilot to the résumé moved that requirement from _gap_ to _partly_, quoting
+  the new line exactly, and the score to 75. That is two runs, not a measured rate: measuring it
+  over many real postings is on the [roadmap](docs/roadmap.md).
+- **The page is tested in a real browser:** 9 Playwright tests run the sample end to end, check
+  the score, the quotes, the advice and the error messages, and run axe accessibility checks in
+  light and dark mode with the results showing.
 
 The "Try a sample" inputs ([`src/lib/samples.ts`](src/lib/samples.ts)) are **fictional**: a made-up
 candidate, made-up employers and a made-up insurer's job posting, designed so the sample shows all
@@ -70,12 +78,19 @@ Needs [Bun](https://bun.sh) and [Node.js](https://nodejs.org) (the Cloudflare CL
 ```bash
 git clone https://github.com/mprathirao-stack/jd-resume-gap-map && cd jd-resume-gap-map
 bun install && bun add -g cf
-bun run check          # lint, types, the 26 unit tests and a production build
+cp .dev.vars.example .dev.vars   # AI_MODE=recorded: runs offline, sample only
+bun run dev                      # open http://localhost:3000 and click "Try the sample"
 ```
 
-To run the app itself (`bun run dev`, then http://localhost:3000) you need a free Cloudflare
-account and `cf auth login` once, because the AI runs on Cloudflare's servers even in development.
-`bun run test:e2e` runs the browser tests the same way.
+`bun run check` runs lint, types, the unit tests and a production build; `bun run test:e2e` runs
+the browser tests (the first time on Linux ARM, run `bunx playwright install chromium`).
+
+**To analyze your own text**, set `AI_MODE` in `.dev.vars`:
+
+- `openai`, with `OPENAI_BASE_URL` and `OPENAI_MODEL`: any OpenAI-compatible server, such as a
+  local [vLLM](https://docs.vllm.ai) or [Ollama](https://ollama.com) serving Gemma 4. No account needed.
+- `workers-ai`: Cloudflare Workers AI, as in production. Needs a free Cloudflare account and
+  `cf auth login` once.
 
 ## How it works
 
@@ -96,17 +111,28 @@ job description ──▶ AI: list the requirements ──▶ AI: rate each one 
 - **[`src/lib/analyze.ts`](src/lib/analyze.ts)**: the whole analysis. The two prompts, input caps,
   parsing and validating the AI's answers, and the advice list (must-haves first). The AI is passed
   in as a function, so tests can use a fake one.
-- **[`src/server/ai.ts`](src/server/ai.ts)**: the real AI call to Workers AI, with JSON-schema output
-  and temperature 0.
-- **[`src/server/analyze.ts`](src/server/analyze.ts)**: the server function the page will call. It
+- **[`src/lib/ai-providers.ts`](src/lib/ai-providers.ts)**: reads the `AI_MODE` settings (checked
+  with zod), the OpenAI-compatible client and the recorded-answer replay. Both live clients send the
+  same request: JSON-schema output, temperature 0.
+- **[`src/server/ai.ts`](src/server/ai.ts)**: picks the AI from the settings, including the Workers
+  AI call, and reports which one answered.
+- **[`src/server/analyze.ts`](src/server/analyze.ts)**: the server function the page calls. It
   shows the visitor friendly errors and logs the rest.
+- **[`src/routes/index.tsx`](src/routes/index.tsx)** and
+  **[`src/components/app/`](src/components/app/)**: the page. The form checks the input with the same
+  zod schema as the server before sending; the results show the score, the advice and every
+  requirement with its quote. Loading, error and empty states each have their own view.
+- **[`scripts/record-sample.ts`](scripts/record-sample.ts)**: re-records the sample's answer from
+  any OpenAI-compatible server into [`src/lib/sample-answers.ts`](src/lib/sample-answers.ts).
 - **[`src/lib/samples.ts`](src/lib/samples.ts)**: the fictional sample, with a test that keeps it
   useful (its evidence lines are in the résumé, its gaps are not).
 
 ## What's next
 
-See [`docs/roadmap.md`](docs/roadmap.md): the results page with "Try a sample", PDF upload read in
-the browser, a per-visitor rate limit, then a hosted demo on Cloudflare.
+See [`docs/roadmap.md`](docs/roadmap.md): PDF upload read in the browser, a per-visitor rate limit,
+then a hosted demo on Cloudflare, and measuring how often real quotes pass verification.
+
+<img src="docs/img/results-dark.png" alt="The results in dark mode: the coverage score, what to add, and the requirement-by-requirement table" width="70%">
 
 ## Docs
 
