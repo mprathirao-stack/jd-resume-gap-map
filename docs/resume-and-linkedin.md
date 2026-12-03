@@ -1,0 +1,32 @@
+# Résumé and LinkedIn text
+
+Every number below comes from this repository's code and tests. The sample data is fictional.
+Update the counts when the page (M2) ships, and add the live link once it is deployed.
+
+## Résumé bullet
+
+**Short (one line):**
+
+> Built an open-source job-description-to-résumé gap analyzer (TypeScript, Cloudflare Workers AI)
+> where the AI extracts requirements and proposes matches, and code verifies every quoted piece of
+> evidence and computes an explainable score; 26 unit tests in CI.
+
+**Longer (projects section):**
+
+> **JD-to-Résumé Gap Map** (open source, TypeScript · TanStack Start · Cloudflare Workers AI · zod)
+> - Designed an "AI reads, code judges" pipeline: an open model extracts must-have and
+>   nice-to-have requirements, and deterministic code verifies each quoted line against the
+>   résumé, downgrading invented evidence to a gap.
+> - Treated model output as untrusted input: JSON-schema responses validated with zod, clear
+>   errors instead of guessed defaults, and input caps to bound a public demo's AI cost.
+> - Made the score explainable (published weights for must/nice and covered/partly/gap) and
+>   tested the full analysis with a stand-in AI covering good, invented and malformed answers.
+
+## LinkedIn "Featured" blurb
+
+> **JD-to-Résumé Gap Map: which requirements does this résumé really meet?**
+> Résumé match tools often let an AI decide on its own, and AIs invent evidence. I built a gap
+> map where the AI reads the job posting and proposes matches, and plain code checks every quote
+> against the résumé before it counts. Each requirement comes back covered, partly or gap, with
+> the line that proves it and a score anyone can recompute. TypeScript on Cloudflare Workers AI,
+> with automated tests; work in progress.
