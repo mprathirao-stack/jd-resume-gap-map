@@ -1,4 +1,5 @@
 import { env } from "cloudflare:workers";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import {
 	type AiMode,
 	answerText,
@@ -9,6 +10,7 @@ import {
 	recordedAsker,
 } from "#/lib/ai-providers";
 import { AnalysisError, type AnalyzeInput, type AskJson } from "#/lib/analyze";
+import { checkRateLimit, visitorKey } from "#/lib/guardrails";
 import { SAMPLE_ANSWERS } from "#/lib/sample-answers";
 
 // Only import this file from inside a server function's handler (with `await import(...)`):
@@ -54,4 +56,11 @@ export function chooseAi(input: AnalyzeInput): { ask: AskJson; source: AiSource 
 				source: { mode: "recorded", model: SAMPLE_ANSWERS.model, recordedOn: SAMPLE_ANSWERS.recordedOn },
 			};
 	}
+}
+
+/** Count a live analysis against this visitor's per-minute limit (Cloudflare's rate-limit binding). */
+export async function limitVisitor(): Promise<void> {
+	// Cloudflare sets CF-Connecting-IP itself, so a visitor can't fake it the way they could
+	// X-Forwarded-For to dodge the limit.
+	await checkRateLimit(env.ANALYZE_LIMITER, await visitorKey(getRequestHeader("cf-connecting-ip")));
 }

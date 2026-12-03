@@ -5,14 +5,20 @@ import { AnalysisError, AnalyzeInput } from "#/lib/analyze";
 export const analyzeFit = createServerFn({ method: "POST" })
 	.validator(AnalyzeInput)
 	.handler(async ({ data }) => {
-		const [{ analyze }, { chooseAi }] = await Promise.all([import("#/lib/analyze"), import("#/server/ai")]);
+		const [{ analyze }, { chooseAi, limitVisitor }, { friendlyAiError }] = await Promise.all([
+			import("#/lib/analyze"),
+			import("#/server/ai"),
+			import("#/lib/guardrails"),
+		]);
 		try {
 			const { ask, source } = chooseAi(data);
+			// The recorded sample costs nothing, so only live answers count toward the limit.
+			if (source.mode !== "recorded") await limitVisitor();
 			return { ...(await analyze(data, ask)), source };
 		} catch (error) {
 			if (error instanceof AnalysisError) throw error;
 			console.error("analyzeFit failed", error);
-			throw new Error("The AI service isn't available right now. Please try again in a minute.");
+			throw new Error(friendlyAiError(error));
 		}
 	});
 

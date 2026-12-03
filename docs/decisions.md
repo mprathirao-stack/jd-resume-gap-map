@@ -28,8 +28,12 @@ assigns `r1`, `r2`, ... so ids are always unique and in the posting's order. Tra
 noting; it removes a whole class of mismatches.
 
 **D6. Guardrails for a free public demo.** Both inputs are capped at 20,000 characters, the model
-is asked for at most 20 requirements, and the answer schemas cap list lengths. A per-visitor rate
-limit is planned before the demo goes live. Trade-off: very long postings get cut short.
+is asked for at most 20 requirements, and the answer schemas cap list lengths. Each visitor may
+run 5 live analyses a minute (Cloudflare's rate-limit binding, keyed on a SHA-256 hash of the
+address Cloudflare reports, which a visitor can't fake the way they could `X-Forwarded-For`); the
+recorded sample doesn't count, since it costs nothing. A used-up daily AI allowance gets its own
+plain message. Trade-off: very long postings get cut short, and the limit is counted per Cloudflare
+location, so it is a brake, not an exact quota.
 
 **D7. The AI is passed in as a function.** `analyze` takes an `ask` function rather than calling
 Cloudflare directly, so tests run the full analysis with a fake AI in milliseconds and without a

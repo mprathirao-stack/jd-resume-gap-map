@@ -13,8 +13,19 @@ export class AnalysisError extends Error {}
 
 /** What a visitor sends. The caps keep a public demo's AI use (and cost) bounded. */
 export const AnalyzeInput = z.object({
-	jobDescription: z.string().trim().min(80, "The job description is too short to analyze.").max(20_000),
-	resume: z.string().trim().min(80, "The résumé is too short to analyze.").max(20_000),
+	jobDescription: z
+		.string()
+		.trim()
+		.min(80, "The job description is too short to analyze.")
+		.max(
+			20_000,
+			"The job description is over 20,000 characters. Paste just the responsibilities and qualifications.",
+		),
+	resume: z
+		.string()
+		.trim()
+		.min(80, "The résumé is too short to analyze.")
+		.max(20_000, "The résumé is over 20,000 characters. Paste just the most recent roles."),
 });
 export type AnalyzeInput = z.infer<typeof AnalyzeInput>;
 
