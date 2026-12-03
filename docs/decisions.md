@@ -9,7 +9,7 @@ exact quotes.
 **D2. Every quote is checked against the résumé.** `verifyQuote` compares the quote with the
 résumé after evening out case, spacing, bullet characters and dash and quote-mark styles, and
 refuses quotes under 8 characters (a lone "SQL" proves little). A "covered" or "partly" rating
-whose quote isn't found becomes a gap marked *unverified*. Trade-off: a real match the model
+whose quote isn't found becomes a gap marked _unverified_. Trade-off: a real match the model
 paraphrased is lost; the advice list calls it "unclear" rather than "missing" so the person knows
 to make it explicit.
 

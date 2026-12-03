@@ -31,13 +31,13 @@ AI feature.
 
 ## What I decided
 
-| Decision | Why | Trade-off |
-|---|---|---|
-| **AI reads, code judges** | The model is good at turning a messy posting into a clean list; it is not trustworthy as the final judge of evidence. | Two model calls per analysis instead of one. |
-| **Every quote is verified against the résumé** (ignoring case, spacing, bullets and dash styles; at least 8 characters) | A rating whose quote isn't in the résumé is downgraded to *gap* and marked "unverified", so a made-up quote can never raise the score. | A real match the model paraphrased instead of copying is lost; the advice list flags it as "unclear" so the person can make it explicit. |
-| **The model's answers are validated like any outside input** (zod schemas, JSON-schema output) | A malformed answer becomes a clear error, never a guessed default. | Occasionally the visitor sees "please try again" instead of a partial result. |
-| **A score anyone can recompute**: must-haves count 2, nice-to-haves 1; covered earns full credit, partly half, gap nothing | A hiring manager can check the number by hand and argue with the weights. | Simpler than a learned model; it can't tell a critical must-have from a routine one. |
-| **Cost guardrails for a public demo**: both inputs capped at 20,000 characters, at most 20 requirements | A free demo shouldn't let one visitor drain the AI allowance. | Very long postings get cut short. |
+| Decision                                                                                                                   | Why                                                                                                                                    | Trade-off                                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **AI reads, code judges**                                                                                                  | The model is good at turning a messy posting into a clean list; it is not trustworthy as the final judge of evidence.                  | Two model calls per analysis instead of one.                                                                                             |
+| **Every quote is verified against the résumé** (ignoring case, spacing, bullets and dash styles; at least 8 characters)    | A rating whose quote isn't in the résumé is downgraded to _gap_ and marked "unverified", so a made-up quote can never raise the score. | A real match the model paraphrased instead of copying is lost; the advice list flags it as "unclear" so the person can make it explicit. |
+| **The model's answers are validated like any outside input** (zod schemas, JSON-schema output)                             | A malformed answer becomes a clear error, never a guessed default.                                                                     | Occasionally the visitor sees "please try again" instead of a partial result.                                                            |
+| **A score anyone can recompute**: must-haves count 2, nice-to-haves 1; covered earns full credit, partly half, gap nothing | A hiring manager can check the number by hand and argue with the weights.                                                              | Simpler than a learned model; it can't tell a critical must-have from a routine one.                                                     |
+| **Cost guardrails for a public demo**: both inputs capped at 20,000 characters, at most 20 requirements                    | A free demo shouldn't let one visitor drain the AI allowance.                                                                          | Very long postings get cut short.                                                                                                        |
 
 Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
 
@@ -47,7 +47,7 @@ Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
   an invented quote, a non-JSON answer, a wrong-shaped answer and an empty requirement list, and
   check the rating, the 0-100 score and the advice each time.
 - **Invented evidence never counts:** a test gives the analysis a quote the résumé doesn't contain
-  ("Owned the risk register for 9 programs") and checks it becomes a gap marked *unverified*.
+  ("Owned the risk register for 9 programs") and checks it becomes a gap marked _unverified_.
 - **Quality:** 26 unit tests (21 on the gap-map logic: quote verification, scoring, the analysis
   and the sample), Biome lint, strict types and a production build, run by `bun run check` and in
   CI on every push.
