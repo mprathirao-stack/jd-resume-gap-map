@@ -50,7 +50,7 @@ Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
   check the rating, the 0-100 score and the advice each time.
 - **Invented evidence never counts:** a test gives the analysis a quote the résumé doesn't contain
   ("Owned the risk register for 9 programs") and checks it becomes a gap marked _unverified_.
-- **Quality:** 33 unit tests (quote verification, scoring, the analysis, the AI settings and
+- **Quality:** 40 unit tests (PDF reading, quote verification, scoring, the analysis, the AI settings and
   clients, and the recorded sample replayed through the real checks), Biome lint, strict types, a
   production build and the browser tests, all run in CI on every push.
 - **Real model runs (Gemma 4 26B-A4B, the open model Workers AI serves):** on the sample, every
@@ -58,8 +58,8 @@ Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
   line about a Kubernetes pilot to the résumé moved that requirement from _gap_ to _partly_, quoting
   the new line exactly, and the score to 75. That is two runs, not a measured rate: measuring it
   over many real postings is on the [roadmap](docs/roadmap.md).
-- **The page is tested in a real browser:** 9 Playwright tests run the sample end to end, check
-  the score, the quotes, the advice and the error messages, and run axe accessibility checks in
+- **The page is tested in a real browser:** 12 Playwright tests run the sample end to end, check
+  the score, the quotes, the advice, PDF upload and the error messages, and run axe accessibility checks in
   light and dark mode with the results showing.
 
 The "Try a sample" inputs ([`src/lib/samples.ts`](src/lib/samples.ts)) are **fictional**: a made-up
@@ -122,6 +122,10 @@ job description ──▶ AI: list the requirements ──▶ AI: rate each one 
   **[`src/components/app/`](src/components/app/)**: the page. The form checks the input with the same
   zod schema as the server before sending; the results show the score, the advice and every
   requirement with its quote. Loading, error and empty states each have their own view.
+- **[`src/lib/pdf.ts`](src/lib/pdf.ts)** and **[`src/components/app/pdf-upload.tsx`](src/components/app/pdf-upload.tsx)**:
+  "Upload a PDF" reads the résumé's text in the browser with [unpdf](https://github.com/unjs/unpdf)
+  (MIT, Mozilla's PDF.js), so the file never leaves the visitor's machine. Scans, damaged files and
+  other file types each get a plain explanation.
 - **[`scripts/record-sample.ts`](scripts/record-sample.ts)**: re-records the sample's answer from
   any OpenAI-compatible server into [`src/lib/sample-answers.ts`](src/lib/sample-answers.ts).
 - **[`src/lib/samples.ts`](src/lib/samples.ts)**: the fictional sample, with a test that keeps it
@@ -129,7 +133,7 @@ job description ──▶ AI: list the requirements ──▶ AI: rate each one 
 
 ## What's next
 
-See [`docs/roadmap.md`](docs/roadmap.md): PDF upload read in the browser, a per-visitor rate limit,
+See [`docs/roadmap.md`](docs/roadmap.md): a per-visitor rate limit,
 then a hosted demo on Cloudflare, and measuring how often real quotes pass verification.
 
 <img src="docs/img/results-dark.png" alt="The results in dark mode: the coverage score, what to add, and the requirement-by-requirement table" width="70%">

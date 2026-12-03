@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "#/components/ui/button";
 import { AnalyzeInput } from "#/lib/analyze";
 import { SAMPLE_JOB, SAMPLE_RESUME } from "#/lib/samples";
+import { PdfUpload } from "./pdf-upload";
 import { TextField } from "./text-field";
 
 const MAX = 20_000;
@@ -45,11 +46,20 @@ export function AnalyzeForm({
 				/>
 				<TextField
 					label="Résumé"
-					hint="Plain text is fine. Nothing is saved."
+					hint="Paste it, or upload a PDF: it's read in your browser. Nothing is saved."
 					value={resume}
 					onChange={setResume}
 					max={MAX}
 					placeholder="Paste the résumé here…"
+					action={
+						<PdfUpload
+							disabled={pending}
+							onText={(text) => {
+								setResume(text);
+								setError(null);
+							}}
+						/>
+					}
 				/>
 			</div>
 
