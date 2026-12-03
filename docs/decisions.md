@@ -44,3 +44,12 @@ Trade-off: a real posting is messier than the sample.
 starting it needs a Cloudflare login. CI runs lint, types, unit tests and a production build;
 browser tests run locally. Trade-off: the page isn't checked in a browser on every push until a
 test-only setup without the AI binding is added.
+
+**D10. Three ways to get the AI's answers (`AI_MODE`).** Workers AI in production; any
+OpenAI-compatible server (for example a local vLLM or Ollama serving the same open Gemma 4 model)
+for development; and a recorded answer for the built-in sample, replayed through the same
+verification and scoring code. The dev server only opens its connection to Cloudflare in Workers AI
+mode, so a fresh clone runs in a minute with no account, and CI runs the browser tests with no AI.
+The page always says which source answered, so a replay is never passed off as live. Trade-off: the
+recorded mode can analyze only the sample, and `scripts/record-sample.ts` has to be re-run if the
+prompts change.
