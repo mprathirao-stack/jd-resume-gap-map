@@ -40,14 +40,13 @@ Cloudflare directly, so tests run the full analysis with a fake AI in millisecon
 Cloudflare account. Trade-off: the real model's behaviour is not covered by the unit tests; that
 needs a run against the live model.
 
-**D8. Synthetic sample only.** The "Try a sample" résumé and posting are fictional, and a test
+**D8. Synthetic sample only.** The "Try the sample" résumé and posting are fictional, and a test
 keeps them useful: every expected evidence line is in the résumé and every planned gap is absent.
 Trade-off: a real posting is messier than the sample.
 
-**D9. Browser tests stay local for now.** The dev server connects to Workers AI on Cloudflare, so
-starting it needs a Cloudflare login. CI runs lint, types, unit tests and a production build;
-browser tests run locally. Trade-off: the page isn't checked in a browser on every push until a
-test-only setup without the AI binding is added.
+**D9. Browser tests stay local for now** (superseded by D10). The dev server connected to Workers
+AI on Cloudflare, so starting it needed a Cloudflare login, and browser tests ran only locally.
+D10's recorded-answer mode removed that need: CI now runs the browser tests on every push.
 
 **D10. Three ways to get the AI's answers (`AI_MODE`).** Workers AI in production; any
 OpenAI-compatible server (for example a local vLLM or Ollama serving the same open Gemma 4 model)
