@@ -9,7 +9,7 @@ Add the live link once it is deployed.
 
 > Built an open-source job-description-to-résumé gap analyzer (TypeScript, Cloudflare Workers AI)
 > where the AI extracts requirements and proposes matches, and code verifies every quoted piece of
-> evidence and computes an explainable score; 33 unit tests and 9 browser tests in CI.
+> evidence and computes an explainable score; 40 unit tests and 12 browser tests in CI.
 
 **Longer (projects section):**
 

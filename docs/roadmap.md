@@ -4,8 +4,8 @@
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | M1. Engine      | Shapes and scoring, quote verification, fictional sample, the two-step AI analysis with a fake AI in tests                                          | Done    |
 | M2. The page    | Two text boxes, "Try a sample", Analyze, a results grid (requirement, must/nice, rating, quote), the score and the "what to add" list; browser test | Done    |
-| M3. PDF upload  | Read a PDF résumé in the browser (`unpdf`), so the file never leaves the visitor's machine                                                          | Next    |
-| M4. Guardrails  | Per-visitor rate limit; friendly errors for AI down, too long, too many tries, each tested                                                          | Planned |
+| M3. PDF upload  | Read a PDF résumé in the browser (`unpdf`), so the file never leaves the visitor's machine                                                          | Done    |
+| M4. Guardrails  | Per-visitor rate limit; friendly errors for AI down, too long, too many tries, each tested                                                          | Next    |
 | M5. Hosted demo | Deploy to Cloudflare Workers; measure how often the model's quotes pass verification                                                                | Planned |
 
 ## Later

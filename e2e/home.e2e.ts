@@ -1,5 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { verifyQuote } from "../src/lib/gap";
+import { SAMPLE_EXPECTATIONS, SAMPLE_RESUME } from "../src/lib/samples";
+import { makeTextPdf } from "../src/lib/test-pdf";
 
 /** Open a page and wait until React is running, so clicks and typing work. */
 const open = async (page: Page, path = "/") => {
@@ -47,7 +50,7 @@ test("the advice lists the gaps", async ({ page }) => {
 test("text that's too short is refused before anything is sent", async ({ page }) => {
 	await open(page);
 	await page.getByLabel("Job description").fill("Senior TPM");
-	await page.getByLabel("Résumé").fill("Some résumé");
+	await page.getByLabel("Résumé", { exact: true }).fill("Some résumé");
 	await page.getByRole("button", { name: "Analyze the fit" }).click();
 	await expect(page.getByRole("alert")).toHaveText("The job description is too short to analyze.");
 });
@@ -55,7 +58,7 @@ test("text that's too short is refused before anything is sent", async ({ page }
 test("offline, your own text gets a clear explanation instead of a result", async ({ page }) => {
 	await open(page);
 	await page.getByLabel("Job description").fill("A real posting. ".repeat(10));
-	await page.getByLabel("Résumé").fill("A real résumé. ".repeat(10));
+	await page.getByLabel("Résumé", { exact: true }).fill("A real résumé. ".repeat(10));
 	await page.getByRole("button", { name: "Analyze the fit" }).click();
 	await expect(page.getByRole("alert")).toContainText("it can only analyze the sample");
 });
@@ -65,7 +68,54 @@ test("Clear empties both boxes", async ({ page }) => {
 	await page.getByRole("button", { name: "Try the sample" }).click();
 	await page.getByRole("button", { name: "Clear" }).click();
 	await expect(page.getByLabel("Job description")).toHaveValue("");
-	await expect(page.getByLabel("Résumé")).toHaveValue("");
+	await expect(page.getByLabel("Résumé", { exact: true })).toHaveValue("");
+});
+
+test("a PDF résumé is read in the browser, and its text still passes the quote checks", async ({
+	page,
+	browser,
+}) => {
+	// A real-world PDF: Chromium prints the sample résumé, bullets and dashes included.
+	const printer = await browser.newPage();
+	await printer.setContent(
+		`<pre style="font: 11pt Helvetica, Arial, sans-serif; white-space: pre-wrap">${SAMPLE_RESUME.replace(/[<&]/g, (c) => (c === "<" ? "&lt;" : "&amp;"))}</pre>`,
+	);
+	const pdf = await printer.pdf({ format: "Letter" });
+	await printer.close();
+
+	await open(page);
+	await page
+		.getByLabel("Résumé PDF")
+		.setInputFiles({ name: "resume.pdf", mimeType: "application/pdf", buffer: pdf });
+	await expect(page.getByRole("status")).toContainText("Read 1 page from resume.pdf");
+
+	const text = await page.getByLabel("Résumé", { exact: true }).inputValue();
+	expect(text).toContain("Jordan Rivera");
+	for (const line of SAMPLE_EXPECTATIONS.evidence) expect(verifyQuote(text, line)).toBe(true);
+});
+
+test("a PDF with no text (a scan) is explained, and the box is left alone", async ({ page }) => {
+	await open(page);
+	await page.getByLabel("Résumé", { exact: true }).fill("My pasted résumé");
+	await page.getByLabel("Résumé PDF").setInputFiles({
+		name: "scan.pdf",
+		mimeType: "application/pdf",
+		buffer: Buffer.from(makeTextPdf([[]])),
+	});
+	await expect(page.getByRole("alert")).toContainText("no text to read");
+	await expect(page.getByLabel("Résumé", { exact: true })).toHaveValue("My pasted résumé");
+});
+
+test("a file that isn't a PDF is refused", async ({ page }) => {
+	await open(page);
+	await page.getByLabel("Résumé PDF").setInputFiles({
+		name: "resume.docx",
+		mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+		buffer: Buffer.from("not a pdf"),
+	});
+	await expect(page.getByRole("alert")).toHaveText(
+		"That's not a PDF. Save the résumé as a PDF, or paste its text.",
+	);
 });
 
 test("the theme button reaches dark mode", async ({ page }) => {

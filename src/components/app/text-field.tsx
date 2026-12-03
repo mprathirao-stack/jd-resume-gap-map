@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { type ReactNode, useId } from "react";
 import { Label } from "#/components/ui/label";
 import { Textarea } from "#/components/ui/textarea";
 
@@ -10,6 +10,7 @@ export function TextField({
 	onChange,
 	max,
 	placeholder,
+	action,
 }: {
 	label: string;
 	hint: string;
@@ -17,6 +18,8 @@ export function TextField({
 	onChange: (value: string) => void;
 	max: number;
 	placeholder: string;
+	/** Something to offer beside the hint, such as an upload button. */
+	action?: ReactNode;
 }) {
 	const id = useId();
 	const over = value.length > max;
@@ -35,9 +38,12 @@ export function TextField({
 					{value.length.toLocaleString()} / {max.toLocaleString()}
 				</span>
 			</div>
-			<p id={`${id}-hint`} className="text-muted-foreground text-xs">
-				{hint}
-			</p>
+			<div className="flex min-h-8 items-start justify-between gap-3">
+				<p id={`${id}-hint`} className="pt-1 text-muted-foreground text-xs">
+					{hint}
+				</p>
+				{action}
+			</div>
 			<Textarea
 				id={id}
 				value={value}
