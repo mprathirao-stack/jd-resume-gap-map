@@ -38,6 +38,23 @@ test("the sample shows every requirement with checked evidence and a score", asy
 	await expect(page.getByRole("heading", { level: 2 })).toBeFocused();
 });
 
+test("on a phone, the results fit the screen: one card per requirement, no sideways scrolling", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await open(page);
+	await analyzeSample(page);
+
+	await expect(page.getByRole("table")).toBeHidden();
+	await expect(
+		page.getByRole("listitem").filter({ hasText: "Kubernetes" }).getByText("Not in the résumé."),
+	).toBeVisible();
+	const sideways = await page.evaluate(
+		() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+	);
+	expect(sideways).toBe(0);
+});
+
 test("the advice lists the gaps", async ({ page }) => {
 	await open(page);
 	await analyzeSample(page);
