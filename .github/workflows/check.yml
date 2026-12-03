@@ -1,5 +1,9 @@
-# Runs the project's check on GitHub for every push and pull request.
+# Runs the project's check on GitHub for every push and pull request:
+# lint (Biome), types (tsgo), unit tests (bun test) and a production build.
 # The result shows as a green tick or red cross next to each commit.
+#
+# The browser tests (`bun run test:e2e`) are not run here: they start the dev server, which
+# connects to Workers AI on Cloudflare and so needs a Cloudflare login. Run them locally.
 name: check
 on:
   push:
@@ -22,9 +26,7 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Cloudflare CLI
         run: bun add -g cf
-      - name: Secrets for the tests (throwaway)
-        run: sed "s|^BETTER_AUTH_SECRET=$|BETTER_AUTH_SECRET=$(openssl rand -base64 32)|" .dev.vars.example > .dev.vars
+      - name: Local settings file (no secrets needed)
+        run: cp .dev.vars.example .dev.vars
       - name: Check
         run: bun run check
-      - name: End-to-end tests
-        run: bun run test:e2e
