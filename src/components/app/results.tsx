@@ -30,11 +30,11 @@ export function Results({ result }: { result: FitResult }) {
 				</div>
 			</div>
 			<div className="grid gap-5 lg:grid-cols-3">
-				<div className="space-y-5">
+				<div className="min-w-0 space-y-5">
 					<ScoreCard coverage={result.coverage} />
 					<AdviceList advice={result.advice} />
 				</div>
-				<div className="lg:col-span-2">
+				<div className="min-w-0 lg:col-span-2">
 					<RequirementsTable matches={result.matches} />
 				</div>
 			</div>
