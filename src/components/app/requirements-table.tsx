@@ -4,7 +4,10 @@ import { EvidenceCell } from "./evidence-cell";
 import { ImportanceBadge } from "./importance-badge";
 import { RatingBadge } from "./rating-badge";
 
-/** Every requirement in the posting's order, with its checked rating and the evidence for it. */
+/**
+ * Every requirement in the posting's order, with its checked rating and the evidence for it.
+ * A table on wider screens; on a phone, one stacked card per requirement so nothing scrolls sideways.
+ */
 export function RequirementsTable({ matches }: { matches: VerifiedMatch[] }) {
 	return (
 		<div className="overflow-hidden rounded-3xl border bg-card">
@@ -14,7 +17,19 @@ export function RequirementsTable({ matches }: { matches: VerifiedMatch[] }) {
 					In the posting's order. Every quote below was checked against the résumé word for word.
 				</p>
 			</div>
-			<Table>
+			<ul className="divide-y border-t sm:hidden">
+				{matches.map((m) => (
+					<li key={m.id} className="space-y-2.5 px-7 py-4">
+						<p className="font-medium text-sm">{m.text}</p>
+						<div className="flex flex-wrap items-center gap-2">
+							<ImportanceBadge importance={m.importance} />
+							<RatingBadge rating={m.rating} />
+						</div>
+						<EvidenceCell match={m} />
+					</li>
+				))}
+			</ul>
+			<Table className="hidden sm:table">
 				<TableHeader>
 					<TableRow>
 						<TableHead className="pl-7">Requirement</TableHead>
