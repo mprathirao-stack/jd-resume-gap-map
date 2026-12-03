@@ -9,11 +9,11 @@ evidence, so the score can't be trusted, and nobody can see why it came out the 
 
 ## Users
 
-| User | What they need |
-|---|---|
-| **Job seeker** | See which requirements my résumé covers, which it only partly covers, and what to add or make explicit before I apply. |
-| **Recruiter or hiring manager** | A quick, explainable read of how a résumé lines up with a posting, with the evidence next to each requirement. |
-| **Career coach** | A shared, checkable view to discuss with a client, rather than an opaque score. |
+| User                            | What they need                                                                                                         |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Job seeker**                  | See which requirements my résumé covers, which it only partly covers, and what to add or make explicit before I apply. |
+| **Recruiter or hiring manager** | A quick, explainable read of how a résumé lines up with a posting, with the evidence next to each requirement.         |
+| **Career coach**                | A shared, checkable view to discuss with a client, rather than an opaque score.                                        |
 
 ## Success metrics (for a real rollout)
 
