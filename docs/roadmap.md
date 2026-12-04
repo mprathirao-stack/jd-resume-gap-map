@@ -8,7 +8,7 @@ Progress is tracked on GitHub: [milestones](https://github.com/mprathirao-stack/
 | M2. The page    | Two text boxes, "Try the sample", Analyze, a results grid (requirement, must/nice, rating, quote), the score and the "what to add" list; browser test | Done   |
 | M3. PDF upload  | Read a PDF résumé in the browser (`unpdf`), so the file never leaves the visitor's machine                                                            | Done   |
 | M4. Guardrails  | Per-visitor rate limit; friendly errors for AI down, too long, too many tries, each tested                                                            | Done   |
-| M5. Hosted demo | Deploy to Cloudflare Workers; measure how often the model's quotes pass verification                                                                  | Next   |
+| M5. Hosted demo | Deploy to Cloudflare Workers; measure how often the model's quotes pass verification                                                                  | Live at [gapmap.mprathi.com](https://gapmap.mprathi.com); measuring is next |
 
 ## Before the hosted demo (done)
 

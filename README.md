@@ -10,9 +10,9 @@ job seekers tailoring an application, and for recruiters screening against a pos
 
 ![The fictional sample analyzed: 9 requirements, 4 covered, 2 partly, 3 gaps, a coverage score of 64 out of 100, and each rating backed by a quote checked against the résumé](docs/img/app.png)
 
-**Try it:** run it locally in 60 seconds with the commands [below](#run-it-in-60-seconds). It works
+**Try it live at [gapmap.mprathi.com](https://gapmap.mprathi.com)**, or run it locally in 60 seconds with the commands [below](#run-it-in-60-seconds). It works
 offline out of the box, by replaying a real model answer for the built-in sample; point it at an
-AI to analyze your own text. A hosted demo is on the [roadmap](docs/roadmap.md).
+AI to analyze your own text.
 
 ## Why I built this
 
@@ -141,7 +141,7 @@ flowchart LR
 
 ## What's next
 
-See [`docs/roadmap.md`](docs/roadmap.md): a hosted demo on Cloudflare, and measuring how often real quotes pass verification.
+See [`docs/roadmap.md`](docs/roadmap.md): measuring how often real quotes pass verification, now that the demo is live.
 
 <img src="docs/img/results-dark.png" alt="The results in dark mode: the coverage score, what to add, and the requirement-by-requirement table" width="70%">
 
