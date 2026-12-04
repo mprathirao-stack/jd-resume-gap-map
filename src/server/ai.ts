@@ -4,11 +4,11 @@ import {
 	type AiMode,
 	answerModeFor,
 	answerText,
-	chatRequest,
 	isSampleInput,
 	makeOpenAiAsker,
 	parseAiSettings,
 	recordedAsker,
+	workersAiRequest,
 } from "#/lib/ai-providers";
 import type { AnalyzeInput, AskJson } from "#/lib/analyze";
 import { checkRateLimit, visitorKey } from "#/lib/guardrails";
@@ -21,7 +21,8 @@ import { SAMPLE_ANSWERS } from "#/lib/sample-answers";
 export const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 /** Ask Workers AI a question whose answer must be JSON in the given shape; returns the raw JSON text. */
-const askWorkersAi: AskJson = async (question) => answerText(await env.AI.run(MODEL, chatRequest(question)));
+const askWorkersAi: AskJson = async (question) =>
+	answerText(await env.AI.run(MODEL, workersAiRequest(question)));
 
 /** Where an analysis's answers came from, shown on the page so a recorded answer is never passed off as live. */
 export type AiSource = { mode: AiMode; model: string; recordedOn?: string };
