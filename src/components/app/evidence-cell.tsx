@@ -14,7 +14,16 @@ export function EvidenceCell({ match }: { match: VerifiedMatch }) {
 		return (
 			<p className="flex items-start gap-1.5 text-muted-foreground text-sm">
 				<ShieldAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-chart-3" />
-				The AI claimed a match but its quote isn't in the résumé, so it counts as a gap.
+				<span>
+					{match.claimed ? (
+						<>
+							The AI rated this {match.claimed.rating} and quoted “{match.claimed.quote}”, but that isn't in
+							the résumé, so it counts as a gap.
+						</>
+					) : (
+						"The AI claimed a match but its quote isn't in the résumé, so it counts as a gap."
+					)}
+				</span>
 			</p>
 		);
 	}

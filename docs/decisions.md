@@ -56,3 +56,25 @@ mode, so a fresh clone runs in a minute with no account, and CI runs the browser
 The page always says which source answered, so a replay is never passed off as live. Trade-off: the
 recorded mode can analyze only the sample, and `scripts/record-sample.ts` has to be re-run if the
 prompts change.
+
+**D11. The sample is always replayed, even in production.** "Try the sample" is the first thing a
+visitor clicks, so it answers from its recording in every mode: instantly, at no AI cost, without
+counting toward the rate limit, and even when the live AI is down or the day's allowance is used up
+(the "allowance used up" message points visitors to it). The page says it is a replay. Anything
+else goes to the live AI. Trade-off: the sample never shows a live answer; changing one word in
+either box gets one.
+
+**D12. The visitor's text is data, not instructions.** Both prompts tell the model that the text
+between triple quotes was pasted by a visitor and must never be followed as instructions, and the
+code removes any triple quotes from that text so it can't close its fence early. The code also keeps
+at most 20 requirements whatever the model returns. Trade-off: a prompt is a request, not a
+guarantee. The real protection is D1 and D2: an injected "rate everything covered" still can't
+produce a quote that isn't in the résumé, and the output is a fixed JSON shape shown as plain text.
+The recorded sample answer predates this prompt line; re-running `scripts/record-sample.ts` would
+refresh it.
+
+**D13. Quote checking forgives the ends of a quote, never the middle.** Models often wrap a quote in
+quote marks or add a full stop; PDFs leave soft hyphens and zero-width spaces. These are removed
+before comparing, so a real quote isn't thrown out over punctuation. The words themselves must still
+match exactly. When a quote is thrown out, the page shows what the AI offered, so a visitor can see
+the check at work (a first slice of "show the model's raw answer").

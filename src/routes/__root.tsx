@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { NotFound } from "#/components/site/not-found";
+import { SiteFooter } from "#/components/site-footer";
 import { SiteHeader } from "#/components/site-header";
 import { SITE_DESCRIPTION, SITE_IMAGE_ALT, SITE_NAME, SITE_URL } from "#/lib/site";
 import { themeScript } from "#/lib/theme";
@@ -55,12 +56,13 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function RootLayout() {
 	return (
-		<div className="min-h-screen">
+		<div className="flex min-h-screen flex-col">
 			<SiteHeader />
 			{/* Full width: each page sets its own width (the landing spans the page, forms stay narrow). */}
-			<main>
+			<main className="flex-1">
 				<Outlet />
 			</main>
+			<SiteFooter />
 		</div>
 	);
 }

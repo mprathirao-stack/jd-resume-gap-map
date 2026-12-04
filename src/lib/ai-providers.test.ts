@@ -1,5 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { isSampleInput, makeOpenAiAsker, parseAiSettings, recordedAsker } from "./ai-providers";
+import {
+	AiMode,
+	answerModeFor,
+	isSampleInput,
+	makeOpenAiAsker,
+	parseAiSettings,
+	recordedAsker,
+} from "./ai-providers";
 import { AnalysisError, analyze } from "./analyze";
 import { SAMPLE_ANSWERS } from "./sample-answers";
 import { SAMPLE_EXPECTATIONS, SAMPLE_JOB, SAMPLE_RESUME } from "./samples";
@@ -73,6 +80,17 @@ describe("the recorded sample", () => {
 		expect(isSampleInput(sample)).toBe(true);
 		expect(isSampleInput({ ...sample, resume: `  ${SAMPLE_RESUME}\n` })).toBe(true);
 		expect(isSampleInput({ ...sample, resume: `${SAMPLE_RESUME} Also Kubernetes.` })).toBe(false);
+	});
+
+	it("is always replayed, whatever AI is set up, so it's instant and costs no AI allowance", () => {
+		for (const mode of AiMode.options) expect(answerModeFor(mode, sample)).toBe("recorded");
+	});
+
+	it("leaves anything else to the AI that's set up, and explains the offline copy's limit", () => {
+		const own = { ...sample, resume: `${SAMPLE_RESUME} Also Kubernetes.` };
+		expect(answerModeFor("workers-ai", own)).toBe("workers-ai");
+		expect(answerModeFor("openai", own)).toBe("openai");
+		expect(() => answerModeFor("recorded", own)).toThrow(/can only analyze the sample/);
 	});
 
 	it("answers only the questions it recorded", async () => {
