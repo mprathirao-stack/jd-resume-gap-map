@@ -35,16 +35,30 @@ export type VerifiedMatch = Requirement & {
 	rating: Rating;
 	quote: string | null;
 	evidence: Evidence;
+	/** For an unverified match only: what the AI claimed before the check threw it out. */
+	claimed?: { rating: Rating; quote: string };
 };
 
 /** Shortest quote (after tidying) that counts as evidence: a lone "SQL" proves little. */
 const MIN_QUOTE_LENGTH = 8;
+
+/**
+ * The quote as the model meant it: models often wrap a quote in quote marks or end it with a full
+ * stop the résumé line doesn't have. Only the ends are touched, never the words in between.
+ */
+export function tidyQuote(quote: string): string {
+	return quote
+		.trim()
+		.replace(/^["'“”‘’«»]+|["'“”‘’«».,;:]+$/g, "")
+		.trim();
+}
 
 /** Make text comparable: same case, dashes, quote marks and spacing; bullets removed. */
 function normalize(text: string): string {
 	return text
 		.normalize("NFKC")
 		.toLowerCase()
+		.replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "") // soft hyphens and zero-width characters
 		.replace(/[‐-―−]/g, "-")
 		.replace(/[‘’‚′]/g, "'")
 		.replace(/[“”„″]/g, '"')
@@ -55,7 +69,7 @@ function normalize(text: string): string {
 
 /** True when `quote` appears in `resume`, ignoring case, spacing, bullets and punctuation styles. */
 export function verifyQuote(resume: string, quote: string): boolean {
-	const needle = normalize(quote);
+	const needle = normalize(tidyQuote(quote));
 	if (needle.length < MIN_QUOTE_LENGTH) return false;
 	return normalize(resume).includes(needle);
 }
@@ -80,9 +94,15 @@ export function applyVerification(
 			return { ...req, rating: "gap", quote: null, evidence: "none" };
 		}
 		if (!verifyQuote(resume, match.quote)) {
-			return { ...req, rating: "gap", quote: null, evidence: "unverified" };
+			return {
+				...req,
+				rating: "gap",
+				quote: null,
+				evidence: "unverified",
+				claimed: { rating: match.rating, quote: match.quote.trim() },
+			};
 		}
-		return { ...req, rating: match.rating, quote: match.quote.trim(), evidence: "verified" };
+		return { ...req, rating: match.rating, quote: tidyQuote(match.quote), evidence: "verified" };
 	});
 }
 

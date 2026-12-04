@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
+import { summaryLine } from "#/lib/report";
 import type { FitResult } from "#/server/analyze";
 import { AdviceList } from "./advice-list";
+import { CopyMarkdown } from "./copy-markdown";
 import { RequirementsTable } from "./requirements-table";
 import { ScoreCard } from "./score-card";
 import { SourceNote } from "./source-note";
@@ -13,7 +15,6 @@ export function Results({ result }: { result: FitResult }) {
 		heading.current?.focus();
 	}, []);
 
-	const { covered, partly, gap } = result.coverage.counts;
 	return (
 		<section aria-labelledby="results-heading" className="space-y-5">
 			<div>
@@ -23,10 +24,11 @@ export function Results({ result }: { result: FitResult }) {
 					tabIndex={-1}
 					className="font-semibold text-3xl tracking-tight outline-none md:text-4xl"
 				>
-					{result.matches.length} requirements: {covered} covered, {partly} partly, {gap} gaps
+					{summaryLine(result.coverage.counts)}
 				</h2>
-				<div className="mt-3">
+				<div className="mt-3 space-y-3">
 					<SourceNote source={result.source} />
+					<CopyMarkdown result={result} />
 				</div>
 			</div>
 			<div className="grid gap-5 lg:grid-cols-3">

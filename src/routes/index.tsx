@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { AnalyzeForm } from "#/components/app/analyze-form";
+import { HowItWorks } from "#/components/app/how-it-works";
 import { Results } from "#/components/app/results";
 import { ResultsSkeleton } from "#/components/app/results-skeleton";
 import { Eyebrow } from "#/components/site/eyebrow";
@@ -33,6 +34,9 @@ function Home() {
 					An AI lists the posting's requirements and suggests a match for each. Then the code checks that
 					every quote really is in the résumé, and scores the fit itself.
 				</p>
+				<div className="mt-8">
+					<HowItWorks />
+				</div>
 			</header>
 
 			<AnalyzeForm

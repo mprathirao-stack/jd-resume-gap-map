@@ -35,11 +35,12 @@ AI feature.
 | Decision                                                                                                                                                                                                 | Why                                                                                                                                                                       | Trade-off                                                                                                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | **AI reads, code judges**                                                                                                                                                                                | The model is good at turning a messy posting into a clean list; it is not trustworthy as the final judge of evidence.                                                     | Two model calls per analysis instead of one.                                                                                             |
-| **Every quote is verified against the résumé** (ignoring case, spacing, bullets and dash styles; at least 8 characters)                                                                                  | A rating whose quote isn't in the résumé is downgraded to _gap_ and marked "unverified", so a made-up quote can never raise the score.                                    | A real match the model paraphrased instead of copying is lost; the advice list flags it as "unclear" so the person can make it explicit. |
+| **Every quote is verified against the résumé** (ignoring case, spacing, bullets, dash styles, invisible PDF characters and quote marks or a full stop around the quote; at least 8 characters)           | A rating whose quote isn't in the résumé is downgraded to _gap_ and marked "unverified", so a made-up quote can never raise the score.                                    | A real match the model paraphrased instead of copying is lost; the advice list flags it as "unclear" so the person can make it explicit. |
 | **The model's answers are validated like any outside input** (zod schemas, JSON-schema output)                                                                                                           | A malformed answer becomes a clear error, never a guessed default.                                                                                                        | Occasionally the visitor sees "please try again" instead of a partial result.                                                            |
 | **A score anyone can recompute**: must-haves count 2, nice-to-haves 1; covered earns full credit, partly half, gap nothing                                                                               | A hiring manager can check the number by hand and argue with the weights.                                                                                                 | Simpler than a learned model; it can't tell a critical must-have from a routine one.                                                     |
 | **Three ways to get the AI's answers** (`AI_MODE`): Workers AI in production, any OpenAI-compatible server (a local vLLM or Ollama running the same open model), or a **recorded** answer for the sample | Anyone can clone and run it in a minute with no account, CI can run the browser tests with no AI, and development costs nothing. The page always says which one answered. | The recorded mode can only analyze the sample, and its answer is from one day's run of the model.                                        |
-| **Cost guardrails for a public demo**: both inputs capped at 20,000 characters, at most 20 requirements, 5 live analyses a minute per visitor                                                            | A free demo shouldn't let one visitor drain the AI allowance.                                                                                                             | Very long postings get cut short.                                                                                                        |
+| **Cost guardrails for a public demo**: both inputs capped at 20,000 characters, at most 20 requirements, 5 live analyses a minute per visitor, and the sample always replayed from its recording         | A free demo shouldn't let one visitor drain the AI allowance, and the first click a visitor makes should work even when the AI is busy.                                   | Very long postings get cut short; the sample shows a recorded answer, not a live one.                                                    |
+| **The visitor's text is treated as data** (the prompts say so, and the code keeps it inside its fences)                                                                                                  | A public AI page will get "ignore your instructions" pasted into it.                                                                                                      | A prompt can't guarantee the model obeys; the real protection is that the code, not the model, checks quotes and scores.                 |
 
 Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
 
@@ -50,16 +51,16 @@ Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
   check the rating, the 0-100 score and the advice each time.
 - **Invented evidence never counts:** a test gives the analysis a quote the résumé doesn't contain
   ("Owned the risk register for 9 programs") and checks it becomes a gap marked _unverified_.
-- **Quality:** 47 unit tests (the rate limit and error messages, PDF reading, quote verification, scoring, the analysis, the AI settings and
-  clients, and the recorded sample replayed through the real checks), Biome lint, strict types, a
+- **Quality:** 61 unit tests (the rate limit and error messages, PDF reading, quote verification, scoring, the analysis and its
+  prompt guards, the AI settings and clients, the Markdown export, and the recorded sample replayed through the real checks), Biome lint, strict types, a
   production build and the browser tests, all run in CI on every push.
 - **Real model runs (Gemma 4 26B-A4B, the open model Workers AI serves):** on the sample, every
   quote the model offered was found in the résumé (6 of 6), for a score of 64. Adding one fictional
   line about a Kubernetes pilot to the résumé moved that requirement from _gap_ to _partly_, quoting
   the new line exactly, and the score to 75. That is two runs, not a measured rate: measuring it
   over many real postings is on the [roadmap](docs/roadmap.md).
-- **The page is tested in a real browser:** 12 Playwright tests run the sample end to end, check
-  the score, the quotes, the advice, PDF upload and the error messages, and run axe accessibility checks in
+- **The page is tested in a real browser:** 15 Playwright tests run the sample end to end, check
+  the score, the quotes, the advice, PDF upload, the error messages, Copy as Markdown and the "How it works" panel, and run axe accessibility checks in
   light and dark mode with the results showing.
 
 The "Try the sample" inputs ([`src/lib/samples.ts`](src/lib/samples.ts)) are **fictional**: a made-up
@@ -123,7 +124,9 @@ flowchart LR
 - **[`src/routes/index.tsx`](src/routes/index.tsx)** and
   **[`src/components/app/`](src/components/app/)**: the page. The form checks the input with the same
   zod schema as the server before sending; the results show the score, the advice and every
-  requirement with its quote. Loading, error and empty states each have their own view.
+  requirement with its quote (or, when the check threw a quote out, the quote the AI offered).
+  Loading, error and empty states each have their own view, and a "How it works" panel explains the checks.
+- **[`src/lib/report.ts`](src/lib/report.ts)**: the results as Markdown, for the "Copy as Markdown" button.
 - **[`src/lib/pdf.ts`](src/lib/pdf.ts)** and **[`src/components/app/pdf-upload.tsx`](src/components/app/pdf-upload.tsx)**:
   "Upload a PDF" reads the résumé's text in the browser with [unpdf](https://github.com/unjs/unpdf)
   (MIT, Mozilla's PDF.js), so the file never leaves the visitor's machine. Scans, damaged files and
