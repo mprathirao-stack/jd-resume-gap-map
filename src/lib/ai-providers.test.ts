@@ -6,6 +6,7 @@ import {
 	makeOpenAiAsker,
 	parseAiSettings,
 	recordedAsker,
+	workersAiRequest,
 } from "./ai-providers";
 import { AnalysisError, analyze } from "./analyze";
 import { SAMPLE_ANSWERS } from "./sample-answers";
@@ -115,5 +116,20 @@ describe("the recorded sample", () => {
 			expect(gaps).toContain(word);
 		expect(result.coverage.score).toBeGreaterThan(0);
 		expect(result.coverage.score).toBeLessThan(100);
+	});
+});
+
+describe("workersAiRequest", () => {
+	it("turns the model's thinking off, so the token budget goes to the JSON answer", () => {
+		// Gemma 4 on Workers AI thinks by default: on the matching step it spent all 4,096 tokens
+		// reasoning and returned an empty answer after ~90 s. With thinking off it answers in ~10 s.
+		expect(workersAiRequest(question).chat_template_kwargs).toEqual({ enable_thinking: false });
+	});
+
+	it("keeps the shared request: messages, JSON-schema output and the token cap", () => {
+		const req = workersAiRequest(question);
+		expect(req.messages).toHaveLength(2);
+		expect(req.response_format.json_schema.name).toBe("requirements");
+		expect(req.max_tokens).toBe(4096);
 	});
 });

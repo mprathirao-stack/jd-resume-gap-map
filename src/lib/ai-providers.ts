@@ -62,6 +62,14 @@ export function chatRequest({ system, user, name, schema }: Parameters<AskJson>[
 	};
 }
 
+/**
+ * The Workers AI request: the shared one, with the model's thinking turned off. Gemma 4 thinks by
+ * default and spent the whole token budget reasoning, leaving no answer; this task needs none (D14).
+ */
+export function workersAiRequest(question: Parameters<AskJson>[0]) {
+	return { ...chatRequest(question), chat_template_kwargs: { enable_thinking: false } };
+}
+
 /** Ask an OpenAI-compatible server (`POST {baseUrl}/chat/completions`). */
 export function makeOpenAiAsker(options: {
 	baseUrl: string;

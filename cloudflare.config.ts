@@ -9,6 +9,8 @@ export default defineConfig({
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "@tanstack/react-start/server-entry",
 		observability: { enabled: true },
+		// The live demo's address (a Custom Domain on the mprathi.com zone; Cloudflare adds the DNS record).
+		domains: ["gapmap.mprathi.com"],
 		env: {
 			// Workers AI: Cloudflare-hosted models. Runs remotely even in `bun run dev`.
 			AI: bindings.ai(),
