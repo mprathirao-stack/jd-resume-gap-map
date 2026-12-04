@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import {
 	type AiMode,
+	answerModeFor,
 	answerText,
 	chatRequest,
 	isSampleInput,
@@ -9,7 +10,7 @@ import {
 	parseAiSettings,
 	recordedAsker,
 } from "#/lib/ai-providers";
-import { AnalysisError, type AnalyzeInput, type AskJson } from "#/lib/analyze";
+import type { AnalyzeInput, AskJson } from "#/lib/analyze";
 import { checkRateLimit, visitorKey } from "#/lib/guardrails";
 import { SAMPLE_ANSWERS } from "#/lib/sample-answers";
 
@@ -25,14 +26,24 @@ const askWorkersAi: AskJson = async (question) => answerText(await env.AI.run(MO
 /** Where an analysis's answers came from, shown on the page so a recorded answer is never passed off as live. */
 export type AiSource = { mode: AiMode; model: string; recordedOn?: string };
 
-/** Pick the AI from the settings (`AI_MODE` in `.dev.vars`; unset in production means Workers AI). */
+const recorded = (): { ask: AskJson; source: AiSource } => ({
+	ask: recordedAsker(SAMPLE_ANSWERS.answers),
+	source: { mode: "recorded", model: SAMPLE_ANSWERS.model, recordedOn: SAMPLE_ANSWERS.recordedOn },
+});
+
+/**
+ * Pick the AI from the settings (`AI_MODE` in `.dev.vars`; unset in production means Workers AI).
+ * The sample is always replayed (see `answerModeFor`), before the settings are even read.
+ */
 export function chooseAi(input: AnalyzeInput): { ask: AskJson; source: AiSource } {
+	if (isSampleInput(input)) return recorded();
 	const settings = parseAiSettings({
 		AI_MODE: Reflect.get(env, "AI_MODE"),
 		OPENAI_BASE_URL: Reflect.get(env, "OPENAI_BASE_URL"),
 		OPENAI_MODEL: Reflect.get(env, "OPENAI_MODEL"),
 		OPENAI_API_KEY: Reflect.get(env, "OPENAI_API_KEY"),
 	});
+	answerModeFor(settings.AI_MODE, input); // explains the offline copy's limit
 	switch (settings.AI_MODE) {
 		case "workers-ai":
 			return { ask: askWorkersAi, source: { mode: "workers-ai", model: MODEL } };
@@ -46,15 +57,7 @@ export function chooseAi(input: AnalyzeInput): { ask: AskJson; source: AiSource 
 				source: { mode: "openai", model: settings.OPENAI_MODEL },
 			};
 		case "recorded":
-			if (!isSampleInput(input)) {
-				throw new AnalysisError(
-					"This copy runs offline, so it can only analyze the sample. Click “Try the sample”, or connect an AI (see the README).",
-				);
-			}
-			return {
-				ask: recordedAsker(SAMPLE_ANSWERS.answers),
-				source: { mode: "recorded", model: SAMPLE_ANSWERS.model, recordedOn: SAMPLE_ANSWERS.recordedOn },
-			};
+			return recorded();
 	}
 }
 
