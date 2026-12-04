@@ -55,6 +55,35 @@ test("on a phone, the results fit the screen: one card per requirement, no sidew
 	expect(sideways).toBe(0);
 });
 
+test("Copy as Markdown puts the score and every requirement on the clipboard", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await open(page);
+	await analyzeSample(page);
+	await page.getByRole("button", { name: "Copy as Markdown" }).click();
+	await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
+	const copied = await page.evaluate(() => navigator.clipboard.readText());
+	expect(copied).toMatch(/^# Gap map: 64\/100 coverage\n/);
+	expect(copied).toContain(
+		"| Experience with Kubernetes or container platforms | Nice-to-have | Gap | Not in the résumé. |",
+	);
+});
+
+test("How it works opens to explain the checks, and every page links to the source code", async ({
+	page,
+}) => {
+	await open(page);
+	const steps = page.getByText("The code checks every quote.");
+	await expect(steps).toBeHidden();
+	await page.getByText("How it works: the AI reads, the code judges").click();
+	await expect(steps).toBeVisible();
+	await expect(page.getByRole("link", { name: "Source code on GitHub" })).toHaveAttribute(
+		"href",
+		"https://github.com/mprathirao-stack/jd-resume-gap-map",
+	);
+	await open(page, "/no-such-page");
+	await expect(page.getByRole("link", { name: "Source code on GitHub" })).toBeVisible();
+});
+
 test("the advice lists the gaps", async ({ page }) => {
 	await open(page);
 	await analyzeSample(page);
