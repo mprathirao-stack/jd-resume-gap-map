@@ -10,11 +10,19 @@ Progress is tracked on GitHub: [milestones](https://github.com/mprathirao-stack/
 | M4. Guardrails  | Per-visitor rate limit; friendly errors for AI down, too long, too many tries, each tested                                                            | Done   |
 | M5. Hosted demo | Deploy to Cloudflare Workers; measure how often the model's quotes pass verification                                                                  | Next   |
 
+## Before the hosted demo (done)
+
+- The sample always replays its recording: instant, free and working even when the AI is down.
+- Copy the results as Markdown; a "How it works" panel; a link to the source code on every page.
+- Prompt guards against pasted instructions; at most 20 requirements enforced in code.
+- Quote checks forgive quote marks, a trailing full stop and invisible PDF characters.
+
 ## Later
 
 - Compare one résumé against several saved postings (needs a database).
 - Suggest honest rewrites of résumé bullets for "partly" matches, never adding claims.
-- Show the model's raw answer next to the verified one, as a "how it decided" view.
+- Show the model's raw answer next to the verified one, as a "how it decided" view. (Started: when
+  the check throws a quote out, the page now shows the quote the AI offered.)
 
 ## What I'd do differently
 
