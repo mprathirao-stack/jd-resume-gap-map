@@ -27,6 +27,22 @@ describe("verifyQuote", () => {
 		expect(verifyQuote(resume, "Managed a team of 12 engineers")).toBe(false);
 	});
 
+	it("accepts a quote the model wrapped in quote marks or ended with a full stop", () => {
+		expect(verifyQuote(resume, '"Led a migration of 40 batch pipelines"')).toBe(true);
+		expect(verifyQuote(resume, "“Ran weekly risk reviews with engineering”")).toBe(true);
+		expect(verifyQuote(resume, "Led a migration of 40 batch pipelines.")).toBe(true);
+	});
+
+	it("ignores invisible characters a PDF can leave in the text (soft hyphens, zero-width spaces)", () => {
+		expect(
+			verifyQuote("Led a migra\u00ADtion of 40 batch\u200B pipelines", "migration of 40 batch pipelines"),
+		).toBe(true);
+	});
+
+	it("still rejects a quote that only matches once its middle is changed", () => {
+		expect(verifyQuote(resume, '"Led a migration of 400 batch pipelines"')).toBe(false);
+	});
+
 	it("rejects quotes too short to count as evidence", () => {
 		expect(verifyQuote(resume, "SQL")).toBe(false);
 		expect(verifyQuote(resume, "   ")).toBe(false);
@@ -48,6 +64,22 @@ describe("applyVerification", () => {
 		];
 		const result = applyVerification(reqs, ai, resume);
 		expect(result[1]).toMatchObject({ id: "r2", rating: "gap", evidence: "unverified", quote: null });
+	});
+
+	it("keeps what the AI claimed for an unverified match, so the page can show what was thrown out", () => {
+		const ai: AiMatch[] = [
+			{ requirementId: "r2", rating: "partly", quote: "Managed stakeholders at 5 companies" },
+		];
+		const result = applyVerification(reqs, ai, resume);
+		expect(result[1]?.claimed).toEqual({ rating: "partly", quote: "Managed stakeholders at 5 companies" });
+		expect(result[0]?.claimed).toBeUndefined();
+	});
+
+	it("shows a verified quote without the quote marks the model wrapped it in", () => {
+		const ai: AiMatch[] = [
+			{ requirementId: "r1", rating: "covered", quote: ' "Led a migration of 40 batch pipelines" ' },
+		];
+		expect(applyVerification(reqs, ai, resume)[0]?.quote).toBe("Led a migration of 40 batch pipelines");
 	});
 
 	it("treats a requirement the AI skipped as a gap with no evidence", () => {
