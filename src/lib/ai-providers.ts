@@ -91,6 +91,21 @@ export function isSampleInput(input: AnalyzeInput): boolean {
 	return input.jobDescription.trim() === SAMPLE_JOB.trim() && input.resume.trim() === SAMPLE_RESUME.trim();
 }
 
+/**
+ * Which source answers this input. The built-in sample is always replayed from its recording, in
+ * every mode: it's instant, costs no AI allowance, and still works when the live AI is down or the
+ * day's allowance is used up. Anything else goes to the AI that's set up.
+ */
+export function answerModeFor(mode: AiMode, input: AnalyzeInput): AiMode {
+	if (isSampleInput(input)) return "recorded";
+	if (mode === "recorded") {
+		throw new AnalysisError(
+			"This copy runs offline, so it can only analyze the sample. Click “Try the sample”, or connect an AI (see the README).",
+		);
+	}
+	return mode;
+}
+
 /** Answer each question with the answer recorded under its name. */
 export function recordedAsker(answers: Record<string, string>): AskJson {
 	return async ({ name }) => {
