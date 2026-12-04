@@ -78,3 +78,12 @@ quote marks or add a full stop; PDFs leave soft hyphens and zero-width spaces. T
 before comparing, so a real quote isn't thrown out over punctuation. The words themselves must still
 match exactly. When a quote is thrown out, the page shows what the AI offered, so a visitor can see
 the check at work (a first slice of "show the model's raw answer").
+
+**D14. The model's thinking is turned off.** Gemma 4 on Workers AI reasons before it answers by
+default. On the first live test after deploying, the matching step spent its whole 4,096-token budget
+reasoning and returned an empty answer after about 90 seconds, so every live analysis failed with
+"wasn't in the expected format". The task is extraction and quoting, not problem-solving, so the
+request now sets `enable_thinking: false`. The same step then answered in about 10 seconds with valid
+JSON, using about a seventh of the AI allowance. Trade-off: no reasoning to inspect; the quote check
+(D1) is what keeps the answer honest anyway. The sample replay (D11) never touched the AI, which is
+why the tests and the sample didn't catch this; only a live call did.
