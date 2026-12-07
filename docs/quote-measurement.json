@@ -3,8 +3,8 @@
 	"measuredOn": "2026-12-07",
 	"usage": {
 		"calls": 24,
-		"promptTokens": 8236,
-		"completionTokens": 6303,
+		"promptTokens": 8230,
+		"completionTokens": 6263,
 		"neurons": 244
 	},
 	"summary": {
@@ -13,8 +13,8 @@
 				"name": "claims-data-tpm × ada",
 				"requirements": 8,
 				"offered": 8,
-				"verified": 7,
-				"rejected": 1,
+				"verified": 8,
+				"rejected": 0,
 				"gaps": 0
 			},
 			{
@@ -29,41 +29,41 @@
 				"name": "cloud-finops × rex",
 				"requirements": 9,
 				"offered": 7,
-				"verified": 7,
-				"rejected": 0,
+				"verified": 6,
+				"rejected": 1,
 				"gaps": 2
 			},
 			{
 				"name": "cloud-finops × mira",
 				"requirements": 9,
-				"offered": 2,
-				"verified": 2,
+				"offered": 1,
+				"verified": 1,
 				"rejected": 0,
-				"gaps": 7
+				"gaps": 8
 			},
 			{
 				"name": "security-compliance-pm × mira",
 				"requirements": 8,
 				"offered": 7,
-				"verified": 6,
-				"rejected": 1,
+				"verified": 7,
+				"rejected": 0,
 				"gaps": 1
 			},
 			{
 				"name": "security-compliance-pm × tomas",
 				"requirements": 8,
-				"offered": 1,
-				"verified": 1,
+				"offered": 0,
+				"verified": 0,
 				"rejected": 0,
-				"gaps": 7
+				"gaps": 8
 			},
 			{
 				"name": "ml-platform-pm × tomas",
 				"requirements": 8,
-				"offered": 7,
-				"verified": 7,
+				"offered": 6,
+				"verified": 6,
 				"rejected": 0,
-				"gaps": 1
+				"gaps": 2
 			},
 			{
 				"name": "ml-platform-pm × nadia",
@@ -108,26 +108,19 @@
 		],
 		"total": {
 			"requirements": 99,
-			"offered": 52,
-			"verified": 50,
-			"rejected": 2,
-			"gaps": 47
+			"offered": 49,
+			"verified": 48,
+			"rejected": 1,
+			"gaps": 50
 		},
-		"passRatePct": 96.2,
+		"passRatePct": 98,
 		"rejections": [
 			{
-				"case": "claims-data-tpm × ada",
-				"requirementId": "r8",
-				"requirement": "PMP or similar professional certification",
+				"case": "cloud-finops × rex",
+				"requirementId": "r7",
+				"requirement": "Proficiency in SQL for cost analysis",
 				"rating": "covered",
-				"quote": "PMP"
-			},
-			{
-				"case": "security-compliance-pm × mira",
-				"requirementId": "r6",
-				"requirement": "CISSP or CISM certification",
-				"rating": "covered",
-				"quote": "CISM"
+				"quote": "SQL"
 			}
 		]
 	},
@@ -135,7 +128,7 @@
 		{
 			"name": "claims-data-tpm × ada",
 			"fit": "good",
-			"score": 88,
+			"score": 96,
 			"matches": [
 				{
 					"id": "r1",
@@ -197,20 +190,16 @@
 					"id": "r8",
 					"text": "PMP or similar professional certification",
 					"importance": "nice",
-					"rating": "gap",
-					"quote": null,
-					"evidence": "unverified",
-					"claimed": {
-						"rating": "covered",
-						"quote": "PMP"
-					}
+					"rating": "covered",
+					"quote": "PMP",
+					"evidence": "verified"
 				}
 			]
 		},
 		{
 			"name": "claims-data-tpm × jun",
 			"fit": "poor",
-			"score": 15,
+			"score": 23,
 			"matches": [
 				{
 					"id": "r1",
@@ -222,23 +211,23 @@
 				},
 				{
 					"id": "r2",
-					"text": "Experience delivering data pipelines for reporting or machine learning models",
+					"text": "Experience delivering data pipelines for reporting or machine learning",
 					"importance": "must",
 					"rating": "partly",
-					"quote": "Worked with data scientists to choose model features from device and order data",
+					"quote": "Shipped a real-time fraud scoring service for card-not-present payments",
 					"evidence": "verified"
 				},
 				{
 					"id": "r3",
 					"text": "Strong SQL skills and ability to review data quality checks",
 					"importance": "must",
-					"rating": "partly",
+					"rating": "covered",
 					"quote": "Wrote SQL reports on order and refund trends",
 					"evidence": "verified"
 				},
 				{
 					"id": "r4",
-					"text": "Experience using Snowflake or Databricks",
+					"text": "Experience with Snowflake or Databricks",
 					"importance": "must",
 					"rating": "gap",
 					"quote": null,
@@ -246,7 +235,7 @@
 				},
 				{
 					"id": "r5",
-					"text": "Ability to provide clear written status reports to senior leaders",
+					"text": "Ability to write clear status reports for senior leaders",
 					"importance": "must",
 					"rating": "gap",
 					"quote": null,
@@ -281,7 +270,7 @@
 		{
 			"name": "cloud-finops × rex",
 			"fit": "good",
-			"score": 81,
+			"score": 69,
 			"matches": [
 				{
 					"id": "r1",
@@ -309,7 +298,7 @@
 				},
 				{
 					"id": "r4",
-					"text": "Define and track compliance with cloud resource tagging standards",
+					"text": "Define and track compliance for cloud resource tagging standards",
 					"importance": "must",
 					"rating": "covered",
 					"quote": "Wrote the tagging standard and raised compliance from 55% to 92% of resources",
@@ -335,9 +324,13 @@
 					"id": "r7",
 					"text": "Proficiency in SQL for cost analysis",
 					"importance": "must",
-					"rating": "covered",
-					"quote": "Built a showback report in SQL",
-					"evidence": "verified"
+					"rating": "gap",
+					"quote": null,
+					"evidence": "unverified",
+					"claimed": {
+						"rating": "covered",
+						"quote": "SQL"
+					}
 				},
 				{
 					"id": "r8",
@@ -360,7 +353,7 @@
 		{
 			"name": "cloud-finops × mira",
 			"fit": "poor",
-			"score": 13,
+			"score": 6,
 			"matches": [
 				{
 					"id": "r1",
@@ -380,7 +373,7 @@
 				},
 				{
 					"id": "r3",
-					"text": "Execute cost-saving initiatives like rightsizing, storage tiering, and reserved capacity",
+					"text": "Execute savings initiatives like rightsizing, storage tiering, and reserved capacity",
 					"importance": "must",
 					"rating": "gap",
 					"quote": null,
@@ -388,7 +381,7 @@
 				},
 				{
 					"id": "r4",
-					"text": "Define and track compliance with cloud resource tagging standards",
+					"text": "Define and track compliance for cloud resource tagging standards",
 					"importance": "must",
 					"rating": "gap",
 					"quote": null,
@@ -398,9 +391,9 @@
 					"id": "r5",
 					"text": "4+ years in cloud cost management or technical program management",
 					"importance": "must",
-					"rating": "partly",
-					"quote": "IT Security Program Manager (2019–present)",
-					"evidence": "verified"
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
 				},
 				{
 					"id": "r6",
@@ -431,7 +424,7 @@
 					"text": "Experience working in a regulated industry",
 					"importance": "nice",
 					"rating": "covered",
-					"quote": "Prepared the organization for its first HIPAA security risk assessment",
+					"quote": "Ran the security compliance program across 31 clinics and two hospitals",
 					"evidence": "verified"
 				}
 			]
@@ -439,7 +432,7 @@
 		{
 			"name": "security-compliance-pm × mira",
 			"fit": "good",
-			"score": 73,
+			"score": 81,
 			"matches": [
 				{
 					"id": "r1",
@@ -485,25 +478,21 @@
 					"id": "r6",
 					"text": "CISSP or CISM certification",
 					"importance": "nice",
-					"rating": "gap",
-					"quote": null,
-					"evidence": "unverified",
-					"claimed": {
-						"rating": "covered",
-						"quote": "CISM"
-					}
+					"rating": "covered",
+					"quote": "CISM",
+					"evidence": "verified"
 				},
 				{
 					"id": "r7",
 					"text": "Experience with ServiceNow GRC",
 					"importance": "nice",
 					"rating": "partly",
-					"quote": "ServiceNow",
+					"quote": "Supported the ServiceNow service desk",
 					"evidence": "verified"
 				},
 				{
 					"id": "r8",
-					"text": "Experience working in the healthcare industry",
+					"text": "Healthcare industry experience",
 					"importance": "nice",
 					"rating": "covered",
 					"quote": "Pinecrest Medical Group",
@@ -514,7 +503,7 @@
 		{
 			"name": "security-compliance-pm × tomas",
 			"fit": "poor",
-			"score": 4,
+			"score": 0,
 			"matches": [
 				{
 					"id": "r1",
@@ -576,16 +565,16 @@
 					"id": "r8",
 					"text": "Experience working in the healthcare industry",
 					"importance": "nice",
-					"rating": "partly",
-					"quote": "Quill Bio",
-					"evidence": "verified"
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
 				}
 			]
 		},
 		{
 			"name": "ml-platform-pm × tomas",
 			"fit": "good",
-			"score": 85,
+			"score": 77,
 			"matches": [
 				{
 					"id": "r1",
@@ -623,9 +612,9 @@
 					"id": "r5",
 					"text": "Experience partnering with data scientists and ML engineers",
 					"importance": "must",
-					"rating": "partly",
-					"quote": "used by 9 data science teams",
-					"evidence": "verified"
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
 				},
 				{
 					"id": "r6",
@@ -779,7 +768,7 @@
 				},
 				{
 					"id": "r7",
-					"text": "Handling chargebacks and disputes",
+					"text": "Chargeback and dispute handling",
 					"importance": "nice",
 					"rating": "covered",
 					"quote": "Handled chargebacks and disputes for card payments",
@@ -892,7 +881,7 @@
 					"text": "Experience shipping a fraud scoring or rules engine to production",
 					"importance": "must",
 					"rating": "covered",
-					"quote": "Shipped a real-time fraud scoring service for card-not-present payments",
+					"quote": "Shipped a real-time fraud scoring service",
 					"evidence": "verified"
 				},
 				{
@@ -908,7 +897,7 @@
 					"text": "Experience collaborating with data scientists on model features",
 					"importance": "must",
 					"rating": "covered",
-					"quote": "Worked with data scientists to choose model features from device and order data",
+					"quote": "Worked with data scientists to choose model features",
 					"evidence": "verified"
 				},
 				{
@@ -924,7 +913,7 @@
 					"text": "Experience with card-not-present fraud",
 					"importance": "nice",
 					"rating": "covered",
-					"quote": "Shipped a real-time fraud scoring service for card-not-present payments",
+					"quote": "fraud scoring service for card-not-present payments",
 					"evidence": "verified"
 				},
 				{
