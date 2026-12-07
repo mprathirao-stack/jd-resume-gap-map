@@ -6,22 +6,22 @@ postings, each with a résumé that fits it and one that doesn't. Raw results: `
 
 ## Result
 
-- **50 of 52** quotes the model offered were found in the résumé (**96.2%**); the check threw out 2.
-- Résumés that fit: 42 of 44 kept (95.5%). Résumés that don't: 8 of 8 kept (100%).
-- The model also called 47 of 99 requirements gaps itself (no quote to check).
-- Cost: 24 model calls, 8,236 input and 6,303 output tokens, 244 neurons (the free allowance is 10,000 a day).
+- **48 of 49** quotes the model offered were found in the résumé (**98%**); the check threw out 1.
+- Résumés that fit: 42 of 43 kept (97.7%). Résumés that don't: 6 of 6 kept (100%).
+- The model also called 50 of 99 requirements gaps itself (no quote to check).
+- Cost: 24 model calls, 8,230 input and 6,263 output tokens, 244 neurons (the free allowance is 10,000 a day).
 
 ## Each analysis
 
 | Posting × résumé               | Fit  | Score | Requirements | Quotes offered | Kept | Thrown out |
 | ------------------------------ | ---- | ----- | ------------ | -------------- | ---- | ---------- |
-| claims-data-tpm × ada          | good | 88    | 8            | 8              | 7    | 1          |
-| claims-data-tpm × jun          | poor | 15    | 8            | 2              | 2    | 0          |
-| cloud-finops × rex             | good | 81    | 9            | 7              | 7    | 0          |
-| cloud-finops × mira            | poor | 13    | 9            | 2              | 2    | 0          |
-| security-compliance-pm × mira  | good | 73    | 8            | 7              | 6    | 1          |
-| security-compliance-pm × tomas | poor | 4     | 8            | 1              | 1    | 0          |
-| ml-platform-pm × tomas         | good | 85    | 8            | 7              | 7    | 0          |
+| claims-data-tpm × ada          | good | 96    | 8            | 8              | 8    | 0          |
+| claims-data-tpm × jun          | poor | 23    | 8            | 2              | 2    | 0          |
+| cloud-finops × rex             | good | 69    | 9            | 7              | 6    | 1          |
+| cloud-finops × mira            | poor | 6     | 9            | 1              | 1    | 0          |
+| security-compliance-pm × mira  | good | 81    | 8            | 7              | 7    | 0          |
+| security-compliance-pm × tomas | poor | 0     | 8            | 0              | 0    | 0          |
+| ml-platform-pm × tomas         | good | 77    | 8            | 6              | 6    | 0          |
 | ml-platform-pm × nadia         | poor | 4     | 8            | 1              | 1    | 0          |
 | payments-ops-analyst × nadia   | good | 96    | 8            | 8              | 8    | 0          |
 | payments-ops-analyst × ada     | poor | 13    | 9            | 1              | 1    | 0          |
@@ -33,7 +33,6 @@ postings, each with a résumé that fits it and one that doesn't. Raw results: `
 With the closest line in the résumé, so you can tell a paraphrase (a close line exists) from an
 invention (nothing close).
 
-| Analysis                      | Requirement                               | Model said | Quote offered | Closest résumé line |
-| ----------------------------- | ----------------------------------------- | ---------- | ------------- | ------------------- |
-| claims-data-tpm × ada         | PMP or similar professional certification | covered    | PMP           | PMP                 |
-| security-compliance-pm × mira | CISSP or CISM certification               | covered    | CISM          | CISM                |
+| Analysis           | Requirement                          | Model said | Quote offered | Closest résumé line                                                                   |
+| ------------------ | ------------------------------------ | ---------- | ------------- | ------------------------------------------------------------------------------------- |
+| cloud-finops × rex | Proficiency in SQL for cost analysis | covered    | SQL           | Built a showback report in SQL on the AWS Cost and Usage Report, by team and product. |

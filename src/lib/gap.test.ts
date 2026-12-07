@@ -47,6 +47,29 @@ describe("verifyQuote", () => {
 		expect(verifyQuote(resume, "SQL")).toBe(false);
 		expect(verifyQuote(resume, "   ")).toBe(false);
 	});
+
+	describe("a short quote that is a whole line of the résumé", () => {
+		const withCerts = `${resume}
+Certifications
+• PMP
+CISM.
+AWS Certified Cloud Practitioner`;
+
+		it("counts, so a certification on its own line isn't lost", () => {
+			expect(verifyQuote(withCerts, "PMP")).toBe(true);
+			expect(verifyQuote(withCerts, '"cism"')).toBe(true); // case, quote marks and a full stop forgiven
+		});
+
+		it("doesn't count when it is only part of a line, even a whole list entry", () => {
+			expect(verifyQuote(withCerts, "SQL")).toBe(false); // in "Skills: SQL, Python, Airflow, AWS"
+			expect(verifyQuote(withCerts, "AWS")).toBe(false);
+			expect(verifyQuote("Certifications: PMP, CISM", "PMP")).toBe(false);
+		});
+
+		it("still needs at least two characters", () => {
+			expect(verifyQuote("R\nPython", "R")).toBe(false);
+		});
+	});
 });
 
 describe("applyVerification", () => {
