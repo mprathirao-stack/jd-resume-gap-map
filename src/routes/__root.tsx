@@ -14,7 +14,7 @@ export const Route = createRootRoute({
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{ title: SITE_NAME },
 			{ name: "description", content: SITE_DESCRIPTION },
-			{ name: "theme-color", content: "#007e46" },
+			{ name: "theme-color", content: "#0f5753" },
 			{ property: "og:type", content: "website" },
 			{ property: "og:site_name", content: SITE_NAME },
 			{ property: "og:title", content: SITE_NAME },
@@ -28,7 +28,8 @@ export const Route = createRootRoute({
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
-			{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+			{ rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+			{ rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
 			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 		],
 	}),
