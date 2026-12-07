@@ -87,3 +87,12 @@ request now sets `enable_thinking: false`. The same step then answered in about 
 JSON, using about a seventh of the AI allowance. Trade-off: no reasoning to inspect; the quote check
 (D1) is what keeps the answer honest anyway. The sample replay (D11) never touched the AI, which is
 why the tests and the sample didn't catch this; only a live call did.
+
+**D15. Its own look, one of a family.** The demo started on the same starter theme as the
+ghost-job demo, so the two looked identical. It now has its own: a résumé-page mascot holding a
+highlighter, deep teal on paper with a deep-sea dark mode, and Fraunces (OFL), a soft serif that
+suits documents, for headings. The mascot and the hero illustration were made with a local image
+model and kept as generated (background removed). The idea runs through the page: a quote the code
+found in the résumé is shown with a yellow highlighter mark, the way you'd mark a printed résumé, so
+"verified" has a look of its own. Trade-off: a PNG logo instead of SVG, and the highlight is a
+second accent colour, used only for verified quotes.
