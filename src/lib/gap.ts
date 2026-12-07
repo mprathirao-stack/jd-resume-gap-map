@@ -41,6 +41,8 @@ export type VerifiedMatch = Requirement & {
 
 /** Shortest quote (after tidying) that counts as evidence: a lone "SQL" proves little. */
 const MIN_QUOTE_LENGTH = 8;
+/** Shortest quote that counts when it is a whole line, such as "PMP" under Certifications (D17). */
+const MIN_WHOLE_LINE_LENGTH = 2;
 
 /**
  * The quote as the model meant it: models often wrap a quote in quote marks or end it with a full
@@ -67,11 +69,16 @@ function normalize(text: string): string {
 		.trim();
 }
 
-/** True when `quote` appears in `resume`, ignoring case, spacing, bullets and punctuation styles. */
+/**
+ * True when `quote` appears in `resume`, ignoring case, spacing, bullets and punctuation styles.
+ * A quote under 8 characters only counts when it is a whole line of the résumé (a certification
+ * on its own line), never as part of one: "SQL" inside a skills list still proves little.
+ */
 export function verifyQuote(resume: string, quote: string): boolean {
 	const needle = normalize(tidyQuote(quote));
-	if (needle.length < MIN_QUOTE_LENGTH) return false;
-	return normalize(resume).includes(needle);
+	if (needle.length >= MIN_QUOTE_LENGTH) return normalize(resume).includes(needle);
+	if (needle.length < MIN_WHOLE_LINE_LENGTH) return false;
+	return resume.split("\n").some((line) => normalize(tidyQuote(normalize(line))) === needle);
 }
 
 /**
