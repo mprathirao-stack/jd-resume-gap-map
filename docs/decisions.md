@@ -8,7 +8,7 @@ exact quotes.
 
 **D2. Every quote is checked against the résumé.** `verifyQuote` compares the quote with the
 résumé after evening out case, spacing, bullet characters and dash and quote-mark styles, and
-refuses quotes under 8 characters (a lone "SQL" proves little). A "covered" or "partly" rating
+refuses quotes under 8 characters (a lone "SQL" proves little; since D17, a short quote that is a whole résumé line counts). A "covered" or "partly" rating
 whose quote isn't found becomes a gap marked _unverified_. Trade-off: a real match the model
 paraphrased is lost; the advice list calls it "unclear" rather than "missing" so the person knows
 to make it explicit.
@@ -108,3 +108,13 @@ committed; run by hand, not in CI, because each run uses about 250 of the free 1
 units and the live demo shares them; and nothing is logged from visitors, so no résumé text is ever
 stored. Trade-off: 12 analyses written by one person are a small, friendly sample; real résumés are
 messier (PDF line breaks, tables), so the rate on live traffic may be lower.
+
+**D17. A short quote counts when it is a whole line.** The first measurement (D16) lost only two
+quotes, both real: "PMP" and "CISM", certifications on their own lines, under D2's 8-character
+minimum. A quote shorter than that now counts when it is a whole line of the résumé (case, bullets,
+quote marks and a trailing full stop forgiven; at least 2 characters). It still doesn't count as part
+of a line, even as a whole list entry: "SQL" in "Skills: SQL, Python" proves little, and short words
+match inside longer ones ("Java" in "JavaScript"). Re-measured the same day: 48 of 49 quotes kept
+(98%), none invented; the one loss was a bare "SQL" quoted when a full line about SQL existed, which
+is the rule working as meant. The model's answers vary a little between runs even at temperature 0
+(the first run offered 52 quotes, this one 49), so each figure is one run, not a fixed rate.
