@@ -1,0 +1,1020 @@
+{
+	"model": "@cf/google/gemma-4-26b-a4b-it",
+	"measuredOn": "2026-12-07",
+	"usage": {
+		"calls": 24,
+		"promptTokens": 8236,
+		"completionTokens": 6303,
+		"neurons": 244
+	},
+	"summary": {
+		"cases": [
+			{
+				"name": "claims-data-tpm × ada",
+				"requirements": 8,
+				"offered": 8,
+				"verified": 7,
+				"rejected": 1,
+				"gaps": 0
+			},
+			{
+				"name": "claims-data-tpm × jun",
+				"requirements": 8,
+				"offered": 2,
+				"verified": 2,
+				"rejected": 0,
+				"gaps": 6
+			},
+			{
+				"name": "cloud-finops × rex",
+				"requirements": 9,
+				"offered": 7,
+				"verified": 7,
+				"rejected": 0,
+				"gaps": 2
+			},
+			{
+				"name": "cloud-finops × mira",
+				"requirements": 9,
+				"offered": 2,
+				"verified": 2,
+				"rejected": 0,
+				"gaps": 7
+			},
+			{
+				"name": "security-compliance-pm × mira",
+				"requirements": 8,
+				"offered": 7,
+				"verified": 6,
+				"rejected": 1,
+				"gaps": 1
+			},
+			{
+				"name": "security-compliance-pm × tomas",
+				"requirements": 8,
+				"offered": 1,
+				"verified": 1,
+				"rejected": 0,
+				"gaps": 7
+			},
+			{
+				"name": "ml-platform-pm × tomas",
+				"requirements": 8,
+				"offered": 7,
+				"verified": 7,
+				"rejected": 0,
+				"gaps": 1
+			},
+			{
+				"name": "ml-platform-pm × nadia",
+				"requirements": 8,
+				"offered": 1,
+				"verified": 1,
+				"rejected": 0,
+				"gaps": 7
+			},
+			{
+				"name": "payments-ops-analyst × nadia",
+				"requirements": 8,
+				"offered": 8,
+				"verified": 8,
+				"rejected": 0,
+				"gaps": 0
+			},
+			{
+				"name": "payments-ops-analyst × ada",
+				"requirements": 9,
+				"offered": 1,
+				"verified": 1,
+				"rejected": 0,
+				"gaps": 8
+			},
+			{
+				"name": "fraud-risk-pm × jun",
+				"requirements": 8,
+				"offered": 7,
+				"verified": 7,
+				"rejected": 0,
+				"gaps": 1
+			},
+			{
+				"name": "fraud-risk-pm × rex",
+				"requirements": 8,
+				"offered": 1,
+				"verified": 1,
+				"rejected": 0,
+				"gaps": 7
+			}
+		],
+		"total": {
+			"requirements": 99,
+			"offered": 52,
+			"verified": 50,
+			"rejected": 2,
+			"gaps": 47
+		},
+		"passRatePct": 96.2,
+		"rejections": [
+			{
+				"case": "claims-data-tpm × ada",
+				"requirementId": "r8",
+				"requirement": "PMP or similar professional certification",
+				"rating": "covered",
+				"quote": "PMP"
+			},
+			{
+				"case": "security-compliance-pm × mira",
+				"requirementId": "r6",
+				"requirement": "CISSP or CISM certification",
+				"rating": "covered",
+				"quote": "CISM"
+			}
+		]
+	},
+	"results": [
+		{
+			"name": "claims-data-tpm × ada",
+			"fit": "good",
+			"score": 88,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "5+ years managing technical programs in data engineering or analytics",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Technical Program Manager, Data Engineering (2020–present)",
+					"evidence": "verified"
+				},
+				{
+					"id": "r2",
+					"text": "Experience delivering data pipelines for reporting or machine learning models",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Led delivery of 25 data pipelines feeding the claims reporting suite and two pricing models",
+					"evidence": "verified"
+				},
+				{
+					"id": "r3",
+					"text": "Strong SQL skills and ability to review data quality checks",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Reviewed dbt models and data quality tests with the analytics engineering team",
+					"evidence": "verified"
+				},
+				{
+					"id": "r4",
+					"text": "Experience using Snowflake or Databricks",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Moved the warehouse from on-premise SQL Server to Snowflake over three quarters",
+					"evidence": "verified"
+				},
+				{
+					"id": "r5",
+					"text": "Ability to provide clear written status reports to senior leaders",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Wrote a fortnightly program update for the VP of Data",
+					"evidence": "verified"
+				},
+				{
+					"id": "r6",
+					"text": "Knowledge of insurance claims or underwriting domains",
+					"importance": "nice",
+					"rating": "partly",
+					"quote": "feeding the claims reporting suite",
+					"evidence": "verified"
+				},
+				{
+					"id": "r7",
+					"text": "Experience with dbt",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Reviewed dbt models and data quality tests",
+					"evidence": "verified"
+				},
+				{
+					"id": "r8",
+					"text": "PMP or similar professional certification",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "unverified",
+					"claimed": {
+						"rating": "covered",
+						"quote": "PMP"
+					}
+				}
+			]
+		},
+		{
+			"name": "claims-data-tpm × jun",
+			"fit": "poor",
+			"score": 15,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "5+ years managing technical programs in data engineering or analytics",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r2",
+					"text": "Experience delivering data pipelines for reporting or machine learning models",
+					"importance": "must",
+					"rating": "partly",
+					"quote": "Worked with data scientists to choose model features from device and order data",
+					"evidence": "verified"
+				},
+				{
+					"id": "r3",
+					"text": "Strong SQL skills and ability to review data quality checks",
+					"importance": "must",
+					"rating": "partly",
+					"quote": "Wrote SQL reports on order and refund trends",
+					"evidence": "verified"
+				},
+				{
+					"id": "r4",
+					"text": "Experience using Snowflake or Databricks",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r5",
+					"text": "Ability to provide clear written status reports to senior leaders",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r6",
+					"text": "Knowledge of insurance claims or underwriting domains",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r7",
+					"text": "Experience with dbt",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r8",
+					"text": "PMP or similar professional certification",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				}
+			]
+		},
+		{
+			"name": "cloud-finops × rex",
+			"fit": "good",
+			"score": 81,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "Conduct monthly cloud cost reviews with engineering and finance teams",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Ran the monthly cloud cost review with 14 engineering teams and the finance partner",
+					"evidence": "verified"
+				},
+				{
+					"id": "r2",
+					"text": "Create showback or chargeback reports by team and product",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Built a showback report in SQL on the AWS Cost and Usage Report, by team and product",
+					"evidence": "verified"
+				},
+				{
+					"id": "r3",
+					"text": "Execute cost-saving initiatives like rightsizing, storage tiering, and reserved capacity",
+					"importance": "must",
+					"rating": "partly",
+					"quote": "Led a storage tiering project that moved cold data to cheaper storage classes",
+					"evidence": "verified"
+				},
+				{
+					"id": "r4",
+					"text": "Define and track compliance with cloud resource tagging standards",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Wrote the tagging standard and raised compliance from 55% to 92% of resources",
+					"evidence": "verified"
+				},
+				{
+					"id": "r5",
+					"text": "4+ years in cloud cost management or technical program management",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Cloud Cost Program Manager (2021–present)",
+					"evidence": "verified"
+				},
+				{
+					"id": "r6",
+					"text": "Hands-on experience with AWS Cost Explorer or AWS Cost and Usage Report",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "AWS (Cost Explorer, CUR, S3)",
+					"evidence": "verified"
+				},
+				{
+					"id": "r7",
+					"text": "Proficiency in SQL for cost analysis",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Built a showback report in SQL",
+					"evidence": "verified"
+				},
+				{
+					"id": "r8",
+					"text": "FinOps Certified Practitioner",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r9",
+					"text": "Experience working in a regulated industry",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				}
+			]
+		},
+		{
+			"name": "cloud-finops × mira",
+			"fit": "poor",
+			"score": 13,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "Conduct monthly cloud cost reviews with engineering and finance teams",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r2",
+					"text": "Create showback or chargeback reports by team and product",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r3",
+					"text": "Execute cost-saving initiatives like rightsizing, storage tiering, and reserved capacity",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r4",
+					"text": "Define and track compliance with cloud resource tagging standards",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r5",
+					"text": "4+ years in cloud cost management or technical program management",
+					"importance": "must",
+					"rating": "partly",
+					"quote": "IT Security Program Manager (2019–present)",
+					"evidence": "verified"
+				},
+				{
+					"id": "r6",
+					"text": "Hands-on experience with AWS Cost Explorer or AWS Cost and Usage Report",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r7",
+					"text": "Proficiency in SQL for cost analysis",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r8",
+					"text": "FinOps Certified Practitioner",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r9",
+					"text": "Experience working in a regulated industry",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Prepared the organization for its first HIPAA security risk assessment",
+					"evidence": "verified"
+				}
+			]
+		},
+		{
+			"name": "security-compliance-pm × mira",
+			"fit": "good",
+			"score": 73,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "Program management of security or IT compliance across multiple sites",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Ran the security compliance program across 31 clinics and two hospitals",
+					"evidence": "verified"
+				},
+				{
+					"id": "r2",
+					"text": "Experience preparing for SOC 2, HIPAA, or ISO 27001 audits",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Prepared the organization for its first HIPAA security risk assessment and a SOC 2 Type II audit",
+					"evidence": "verified"
+				},
+				{
+					"id": "r3",
+					"text": "Managing risk registers and remediation plans with owners and deadlines",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Kept the risk register, with an owner and due date for every remediation item",
+					"evidence": "verified"
+				},
+				{
+					"id": "r4",
+					"text": "Deploying device management or endpoint security tools",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Rolled out mobile device management to 4,000 laptops and tablets",
+					"evidence": "verified"
+				},
+				{
+					"id": "r5",
+					"text": "Collaborating with legal, IT, and clinical leadership",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r6",
+					"text": "CISSP or CISM certification",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "unverified",
+					"claimed": {
+						"rating": "covered",
+						"quote": "CISM"
+					}
+				},
+				{
+					"id": "r7",
+					"text": "Experience with ServiceNow GRC",
+					"importance": "nice",
+					"rating": "partly",
+					"quote": "ServiceNow",
+					"evidence": "verified"
+				},
+				{
+					"id": "r8",
+					"text": "Experience working in the healthcare industry",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Pinecrest Medical Group",
+					"evidence": "verified"
+				}
+			]
+		},
+		{
+			"name": "security-compliance-pm × tomas",
+			"fit": "poor",
+			"score": 4,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "Program management of security or IT compliance across multiple sites",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r2",
+					"text": "Experience preparing for SOC 2, HIPAA, or ISO 27001 audits",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r3",
+					"text": "Managing risk registers and remediation plans with owners and deadlines",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r4",
+					"text": "Deploying device management or endpoint security tools",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r5",
+					"text": "Collaborating with legal, IT, and clinical leadership",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r6",
+					"text": "CISSP or CISM certification",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r7",
+					"text": "Experience with ServiceNow GRC",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r8",
+					"text": "Experience working in the healthcare industry",
+					"importance": "nice",
+					"rating": "partly",
+					"quote": "Quill Bio",
+					"evidence": "verified"
+				}
+			]
+		},
+		{
+			"name": "ml-platform-pm × tomas",
+			"fit": "good",
+			"score": 85,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "3+ years as a technical product manager for data or ML platforms",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Technical Product Manager, ML Platform (2021–present)",
+					"evidence": "verified"
+				},
+				{
+					"id": "r2",
+					"text": "Experience shipping a feature store, model registry, or training pipeline",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Shipped a feature store used by 9 data science teams",
+					"evidence": "verified"
+				},
+				{
+					"id": "r3",
+					"text": "Ability to write clear product requirements and success metrics",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Wrote product requirements and success metrics for the model registry",
+					"evidence": "verified"
+				},
+				{
+					"id": "r4",
+					"text": "Understanding of model monitoring and data drift",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Added drift alerts to model monitoring",
+					"evidence": "verified"
+				},
+				{
+					"id": "r5",
+					"text": "Experience partnering with data scientists and ML engineers",
+					"importance": "must",
+					"rating": "partly",
+					"quote": "used by 9 data science teams",
+					"evidence": "verified"
+				},
+				{
+					"id": "r6",
+					"text": "Python programming skills",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Built training data pipelines in Python and Spark",
+					"evidence": "verified"
+				},
+				{
+					"id": "r7",
+					"text": "Experience with GxP or validated systems in life sciences",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r8",
+					"text": "Experience with Kubeflow or MLflow",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Python, Spark, MLflow, SQL",
+					"evidence": "verified"
+				}
+			]
+		},
+		{
+			"name": "ml-platform-pm × nadia",
+			"fit": "poor",
+			"score": 4,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "3+ years as a technical product manager for data or ML platforms",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r2",
+					"text": "Experience shipping a feature store, model registry, or training pipeline",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r3",
+					"text": "Ability to write clear product requirements and success metrics",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r4",
+					"text": "Understanding of model monitoring and data drift",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r5",
+					"text": "Experience partnering with data scientists and ML engineers",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r6",
+					"text": "Python programming skills",
+					"importance": "nice",
+					"rating": "partly",
+					"quote": "Python (small automations)",
+					"evidence": "verified"
+				},
+				{
+					"id": "r7",
+					"text": "Experience with GxP or validated systems in life sciences",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r8",
+					"text": "Experience with Kubeflow or MLflow",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				}
+			]
+		},
+		{
+			"name": "payments-ops-analyst × nadia",
+			"fit": "good",
+			"score": 96,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "4+ years in payments, treasury, or finance operations",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Payments Operations Analyst (2020–present)",
+					"evidence": "verified"
+				},
+				{
+					"id": "r2",
+					"text": "Daily reconciliation of card settlements to the general ledger",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Reconciled daily Adyen settlements to the general ledger",
+					"evidence": "verified"
+				},
+				{
+					"id": "r3",
+					"text": "Investigating and resolving reconciliation breaks and variances",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Investigated reconciliation breaks and explained variances to the accounting team",
+					"evidence": "verified"
+				},
+				{
+					"id": "r4",
+					"text": "Advanced Excel and SQL skills",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Excel (advanced), SQL",
+					"evidence": "verified"
+				},
+				{
+					"id": "r5",
+					"text": "Documenting controls for audit purposes",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Documented reconciliation controls for the external auditors",
+					"evidence": "verified"
+				},
+				{
+					"id": "r6",
+					"text": "Experience with Adyen or Stripe",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Reconciled daily Adyen settlements to the general ledger",
+					"evidence": "verified"
+				},
+				{
+					"id": "r7",
+					"text": "Handling chargebacks and disputes",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Handled chargebacks and disputes for card payments",
+					"evidence": "verified"
+				},
+				{
+					"id": "r8",
+					"text": "Automation using Python",
+					"importance": "nice",
+					"rating": "partly",
+					"quote": "Python (small automations)",
+					"evidence": "verified"
+				}
+			]
+		},
+		{
+			"name": "payments-ops-analyst × ada",
+			"fit": "poor",
+			"score": 13,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "4+ years in payments, treasury, or finance operations",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r2",
+					"text": "Daily reconciliation of card settlements to the general ledger",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r3",
+					"text": "Investigating and clearing breaks and explaining variances",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r4",
+					"text": "Advanced Excel skills",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r5",
+					"text": "SQL proficiency",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Wrote SQL to check dashboard numbers against the source systems",
+					"evidence": "verified"
+				},
+				{
+					"id": "r6",
+					"text": "Documenting controls for audit purposes",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r7",
+					"text": "Experience with Adyen or Stripe",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r8",
+					"text": "Chargeback and dispute handling",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r9",
+					"text": "Automation using Python",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				}
+			]
+		},
+		{
+			"name": "fraud-risk-pm × jun",
+			"fit": "good",
+			"score": 92,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "Product management experience in fraud, risk, or trust and safety",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Product Manager, Fraud",
+					"evidence": "verified"
+				},
+				{
+					"id": "r2",
+					"text": "Experience shipping a fraud scoring or rules engine to production",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Shipped a real-time fraud scoring service for card-not-present payments",
+					"evidence": "verified"
+				},
+				{
+					"id": "r3",
+					"text": "Ability to define metrics like false-positive and fraud loss rates",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Defined the false-positive rate and fraud loss rate goals",
+					"evidence": "verified"
+				},
+				{
+					"id": "r4",
+					"text": "Experience collaborating with data scientists on model features",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Worked with data scientists to choose model features from device and order data",
+					"evidence": "verified"
+				},
+				{
+					"id": "r5",
+					"text": "Proficiency in SQL for data analysis",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Wrote SQL reports on order and refund trends",
+					"evidence": "verified"
+				},
+				{
+					"id": "r6",
+					"text": "Experience with card-not-present fraud",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Shipped a real-time fraud scoring service for card-not-present payments",
+					"evidence": "verified"
+				},
+				{
+					"id": "r7",
+					"text": "Experience performing A/B testing on risk rules",
+					"importance": "nice",
+					"rating": "covered",
+					"quote": "Ran A/B tests on new risk rules before rollout",
+					"evidence": "verified"
+				},
+				{
+					"id": "r8",
+					"text": "Familiarity with chargeback reason codes",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				}
+			]
+		},
+		{
+			"name": "fraud-risk-pm × rex",
+			"fit": "poor",
+			"score": 15,
+			"matches": [
+				{
+					"id": "r1",
+					"text": "Product management experience in fraud, risk, or trust and safety",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r2",
+					"text": "Experience shipping a fraud scoring or rules engine to production",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r3",
+					"text": "Ability to define metrics like false-positive and fraud loss rates",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r4",
+					"text": "Experience collaborating with data scientists on model features",
+					"importance": "must",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r5",
+					"text": "Proficiency in SQL for data analysis",
+					"importance": "must",
+					"rating": "covered",
+					"quote": "Built a showback report in SQL on the AWS Cost and Usage Report",
+					"evidence": "verified"
+				},
+				{
+					"id": "r6",
+					"text": "Experience with card-not-present fraud",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r7",
+					"text": "Experience performing A/B testing on risk rules",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				},
+				{
+					"id": "r8",
+					"text": "Familiarity with chargeback reason codes",
+					"importance": "nice",
+					"rating": "gap",
+					"quote": null,
+					"evidence": "none"
+				}
+			]
+		}
+	]
+}
