@@ -96,3 +96,15 @@ model and kept as generated (background removed). The idea runs through the page
 found in the résumé is shown with a yellow highlighter mark, the way you'd mark a printed résumé, so
 "verified" has a look of its own. Trade-off: a PNG logo instead of SVG, and the highlight is a
 second accent colour, used only for verified quotes.
+
+**D16. Measure the quote check on the live model, by hand, with fictional data.** Issue #6 asked how
+often the model's quotes pass the check. `scripts/measure-quotes.ts` runs 12 fictional analyses
+(`scripts/quote-cases.ts`: six postings, each with a résumé that fits and one that doesn't) through
+the production model and request, and writes [`quote-measurement.md`](quote-measurement.md). Result on
+2026-12-07: 50 of 52 quotes kept (96.2%), no invented evidence; both losses were real certifications
+("PMP", "CISM") under the 8-character minimum from D2, so the next fix is to let a short quote count
+when it is a whole résumé item. Choices: fictional résumés, so the results and quotes can be
+committed; run by hand, not in CI, because each run uses about 250 of the free 10,000 daily AI
+units and the live demo shares them; and nothing is logged from visitors, so no résumé text is ever
+stored. Trade-off: 12 analyses written by one person are a small, friendly sample; real résumés are
+messier (PDF line breaks, tables), so the rate on live traffic may be lower.

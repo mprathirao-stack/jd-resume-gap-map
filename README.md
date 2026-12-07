@@ -51,14 +51,15 @@ Each decision is written up in [`docs/decisions.md`](docs/decisions.md).
   check the rating, the 0-100 score and the advice each time.
 - **Invented evidence never counts:** a test gives the analysis a quote the résumé doesn't contain
   ("Owned the risk register for 9 programs") and checks it becomes a gap marked _unverified_.
-- **Quality:** 61 unit tests (the rate limit and error messages, PDF reading, quote verification, scoring, the analysis and its
+- **Quality:** 68 unit tests (the rate limit and error messages, PDF reading, quote verification, scoring, the analysis and its
   prompt guards, the AI settings and clients, the Markdown export, and the recorded sample replayed through the real checks), Biome lint, strict types, a
   production build and the browser tests, all run in CI on every push.
-- **Real model runs (Gemma 4 26B-A4B, the open model Workers AI serves):** on the sample, every
-  quote the model offered was found in the résumé (6 of 6), for a score of 64. Adding one fictional
-  line about a Kubernetes pilot to the résumé moved that requirement from _gap_ to _partly_, quoting
-  the new line exactly, and the score to 75. That is two runs, not a measured rate: measuring it
-  over many real postings is on the [roadmap](docs/roadmap.md).
+- **Measured on the live model:** over 12 fictional analyses (six postings in insurance, banking,
+  health care, pharma, airlines and payments, each with a résumé that fits and one that doesn't),
+  **50 of 52 quotes the model offered were found in the résumé (96.2%)**. The model invented no
+  evidence; the two it lost were real but too short to count ("PMP", "CISM" are under the 8-character
+  minimum). Résumés that don't fit scored 4 to 15; ones that fit, 73 to 96. The run cost 244 of the
+  10,000 free daily AI units. Details and every thrown-out quote: [`docs/quote-measurement.md`](docs/quote-measurement.md).
 - **The page is tested in a real browser:** 15 Playwright tests run the sample end to end, check
   the score, the quotes, the advice, PDF upload, the error messages, Copy as Markdown and the "How it works" panel, and run axe accessibility checks in
   light and dark mode with the results showing.
@@ -141,7 +142,8 @@ flowchart LR
 
 ## What's next
 
-See [`docs/roadmap.md`](docs/roadmap.md): measuring how often real quotes pass verification, now that the demo is live.
+See [`docs/roadmap.md`](docs/roadmap.md). First up, from the measurement: let a short quote count when it is
+a whole item in the résumé (a certification such as "PMP" on its own line), so real short evidence isn't lost.
 
 <img src="docs/img/results-dark.png" alt="The results in dark mode: the coverage score, what to add, and the requirement-by-requirement table" width="70%">
 
@@ -150,6 +152,7 @@ See [`docs/roadmap.md`](docs/roadmap.md): measuring how often real quotes pass v
 - [`docs/one-pager.md`](docs/one-pager.md): the problem, users, success metrics and scope
 - [`docs/decisions.md`](docs/decisions.md): the decision log
 - [`docs/roadmap.md`](docs/roadmap.md): milestones
+- [`docs/quote-measurement.md`](docs/quote-measurement.md): how often the live model's quotes pass the check
 - [`docs/resume-and-linkedin.md`](docs/resume-and-linkedin.md): résumé bullet and LinkedIn blurb
 
 ## License
