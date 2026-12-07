@@ -8,6 +8,7 @@ import {
 	makeOpenAiAsker,
 	parseAiSettings,
 	recordedAsker,
+	WORKERS_AI_MODEL,
 	workersAiRequest,
 } from "#/lib/ai-providers";
 import type { AnalyzeInput, AskJson } from "#/lib/analyze";
@@ -17,8 +18,8 @@ import { SAMPLE_ANSWERS } from "#/lib/sample-answers";
 // Only import this file from inside a server function's handler (with `await import(...)`):
 // it talks to Cloudflare and must not reach the browser bundle.
 
-/** Cloudflare-hosted open model (Gemma 4, Apache-2.0) with JSON-schema output. */
-export const MODEL = "@cf/google/gemma-4-26b-a4b-it";
+/** The Workers AI model (defined with the request it gets, so scripts can use it too). */
+export const MODEL = WORKERS_AI_MODEL;
 
 /** Ask Workers AI a question whose answer must be JSON in the given shape; returns the raw JSON text. */
 const askWorkersAi: AskJson = async (question) =>

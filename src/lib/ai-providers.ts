@@ -62,6 +62,9 @@ export function chatRequest({ system, user, name, schema }: Parameters<AskJson>[
 	};
 }
 
+/** Cloudflare-hosted open model (Gemma 4, Apache-2.0) with JSON-schema output. */
+export const WORKERS_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+
 /**
  * The Workers AI request: the shared one, with the model's thinking turned off. Gemma 4 thinks by
  * default and spent the whole token budget reasoning, leaving no answer; this task needs none (D14).
