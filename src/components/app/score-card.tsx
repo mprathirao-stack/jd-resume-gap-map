@@ -7,7 +7,7 @@ export function ScoreCard({ coverage }: { coverage: FitResult["coverage"] }) {
 	return (
 		<div className="rounded-3xl border bg-card p-7">
 			<p className="font-semibold text-[13px]">Coverage</p>
-			<p className="mt-2 font-semibold text-5xl tabular-nums tracking-tight">
+			<p className="mt-2 font-display font-semibold text-5xl tabular-nums tracking-tight">
 				{score}
 				<span className="font-normal text-2xl text-muted-foreground">/100</span>
 			</p>

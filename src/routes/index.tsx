@@ -25,16 +25,28 @@ function Home() {
 
 	return (
 		<div className="mx-auto max-w-6xl space-y-12 px-6 py-14 md:py-20">
-			<header className="max-w-3xl">
-				<Eyebrow>Job fit, with evidence</Eyebrow>
-				<h1 className="mt-4 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl lg:text-[3.5rem]">
-					See what a job asks for, and where the résumé proves it
-				</h1>
-				<p className="mt-5 max-w-2xl text-lg text-muted-foreground leading-relaxed md:text-xl">
-					An AI lists the posting's requirements and suggests a match for each. Then the code checks that
-					every quote really is in the résumé, and scores the fit itself.
-				</p>
-				<div className="mt-8">
+			<header className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+				<div>
+					<Eyebrow>Job fit, with evidence</Eyebrow>
+					<h1 className="mt-4 text-balance font-display font-semibold text-4xl leading-[1.05] tracking-tight md:text-5xl lg:text-[3.5rem]">
+						See what a job asks for, and where the résumé proves it
+					</h1>
+					<p className="mt-5 max-w-2xl text-lg text-muted-foreground leading-relaxed md:text-xl">
+						An AI lists the posting's requirements and suggests a match for each. Then the code checks that
+						every quote really is in the résumé, and scores the fit itself.
+					</p>
+				</div>
+				<div aria-hidden="true" className="relative hidden lg:block">
+					<div className="absolute inset-6 rounded-full bg-brand/15 blur-3xl" />
+					<img
+						src="/page-highlighting.webp"
+						alt=""
+						width={600}
+						height={421}
+						className="relative w-full rounded-[2rem] bg-white p-4 shadow-brand/15 shadow-xl"
+					/>
+				</div>
+				<div className="lg:col-span-2 lg:max-w-3xl">
 					<HowItWorks />
 				</div>
 			</header>

@@ -7,7 +7,7 @@ export function AdviceList({ advice }: { advice: FitResult["advice"] }) {
 	const headingId = useId();
 	return (
 		<section aria-labelledby={headingId} className="rounded-3xl border bg-card p-7">
-			<h3 id={headingId} className="font-semibold text-lg tracking-tight">
+			<h3 id={headingId} className="font-display font-semibold text-lg tracking-tight">
 				What to add or make explicit
 			</h3>
 			{advice.length === 0 ? (

@@ -12,7 +12,7 @@ export function RequirementsTable({ matches }: { matches: VerifiedMatch[] }) {
 	return (
 		<div className="overflow-hidden rounded-3xl border bg-card">
 			<div className="px-7 pt-7 pb-4">
-				<h3 className="font-semibold text-lg tracking-tight">Requirement by requirement</h3>
+				<h3 className="font-display font-semibold text-lg tracking-tight">Requirement by requirement</h3>
 				<p className="mt-1 text-muted-foreground text-sm">
 					In the posting's order. Every quote below was checked against the résumé word for word.
 				</p>

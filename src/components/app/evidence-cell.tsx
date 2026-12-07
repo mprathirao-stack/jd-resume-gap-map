@@ -5,8 +5,11 @@ import type { VerifiedMatch } from "#/lib/gap";
 export function EvidenceCell({ match }: { match: VerifiedMatch }) {
 	if (match.evidence === "verified" && match.quote) {
 		return (
-			<blockquote className="border-brand/40 border-l-2 pl-3 text-sm leading-relaxed">
-				“{match.quote}”
+			<blockquote className="text-sm leading-relaxed">
+				{/* Highlighted like a marker on paper: the code found these exact words in the résumé. */}
+				<mark className="box-decoration-clone rounded-sm bg-highlight/60 px-1 py-0.5 text-foreground dark:bg-highlight/30">
+					“{match.quote}”
+				</mark>
 			</blockquote>
 		);
 	}

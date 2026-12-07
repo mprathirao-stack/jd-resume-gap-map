@@ -22,7 +22,7 @@ export function Results({ result }: { result: FitResult }) {
 					id="results-heading"
 					ref={heading}
 					tabIndex={-1}
-					className="font-semibold text-3xl tracking-tight outline-none md:text-4xl"
+					className="font-display font-semibold text-3xl tracking-tight outline-none md:text-4xl"
 				>
 					{summaryLine(result.coverage.counts)}
 				</h2>

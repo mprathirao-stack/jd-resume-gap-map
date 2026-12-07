@@ -9,6 +9,7 @@ Progress is tracked on GitHub: [milestones](https://github.com/mprathirao-stack/
 | M3. PDF upload  | Read a PDF résumé in the browser (`unpdf`), so the file never leaves the visitor's machine                                                            | Done                                                                        |
 | M4. Guardrails  | Per-visitor rate limit; friendly errors for AI down, too long, too many tries, each tested                                                            | Done                                                                        |
 | M5. Hosted demo | Deploy to Cloudflare Workers; measure how often the model's quotes pass verification                                                                  | Live at [gapmap.mprathi.com](https://gapmap.mprathi.com); measuring is next |
+| M6. Own brand   | Résumé-page mascot, teal palette, highlighted quotes, Fraunces headings, new link-preview card (D15)                                                  | Done                                                                        |
 
 ## Before the hosted demo (done)
 
