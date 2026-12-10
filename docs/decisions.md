@@ -1,6 +1,6 @@
 # Decision log
 
-**D1. The AI reads, the code judges.** Workers AI (Gemma 4, an open model) turns the posting into
+**D1. Code, not the model, decides the outcome.** Workers AI (Gemma 4, an open model) turns the posting into
 a list of requirements and proposes a rating and a quote for each. Everything that decides the
 outcome (is the quote real, what is the score, what goes on the advice list) is plain code with
 tests. Trade-off: two model calls per analysis instead of one, and the prompts must ask for
@@ -32,8 +32,8 @@ is asked for at most 20 requirements, and the answer schemas cap list lengths. E
 run 5 live analyses a minute (Cloudflare's rate-limit binding, keyed on a SHA-256 hash of the
 address Cloudflare reports, which a visitor can't fake the way they could `X-Forwarded-For`); the
 recorded sample doesn't count, since it costs nothing. A used-up daily AI allowance gets its own
-plain message. Trade-off: very long postings get cut short, and the limit is counted per Cloudflare
-location, so it is a brake, not an exact quota.
+plain message. Trade-off: longer text is refused and has to be trimmed by hand, and the limit is counted per Cloudflare
+location, so it slows heavy use but isn't an exact quota.
 
 **D7. The AI is passed in as a function.** `analyze` takes an `ask` function rather than calling
 Cloudflare directly, so tests run the full analysis with a fake AI in milliseconds and without a
@@ -64,16 +64,16 @@ counting toward the rate limit, and even when the live AI is down or the day's a
 else goes to the live AI. Trade-off: the sample never shows a live answer; changing one word in
 either box gets one.
 
-**D12. The visitor's text is data, not instructions.** Both prompts tell the model that the text
+**D12. The visitor's text is treated as data.** Both prompts tell the model that the text
 between triple quotes was pasted by a visitor and must never be followed as instructions, and the
 code removes any triple quotes from that text so it can't close its fence early. The code also keeps
-at most 20 requirements whatever the model returns. Trade-off: a prompt is a request, not a
-guarantee. The real protection is D1 and D2: an injected "rate everything covered" still can't
+at most 20 requirements whatever the model returns. Trade-off: a prompt can't guarantee the
+model obeys. The real protection is D1 and D2: an injected "rate everything covered" still can't
 produce a quote that isn't in the résumé, and the output is a fixed JSON shape shown as plain text.
 The recorded sample answer predates this prompt line; re-running `scripts/record-sample.ts` would
 refresh it.
 
-**D13. Quote checking forgives the ends of a quote, never the middle.** Models often wrap a quote in
+**D13. Quote checking ignores punctuation at the ends of a quote.** Models often wrap a quote in
 quote marks or add a full stop; PDFs leave soft hyphens and zero-width spaces. These are removed
 before comparing, so a real quote isn't thrown out over punctuation. The words themselves must still
 match exactly. When a quote is thrown out, the page shows what the AI offered, so a visitor can see
@@ -88,7 +88,7 @@ JSON, using about a seventh of the AI allowance. Trade-off: no reasoning to insp
 (D1) is what keeps the answer honest anyway. The sample replay (D11) never touched the AI, which is
 why the tests and the sample didn't catch this; only a live call did.
 
-**D15. Its own look, one of a family.** The demo started on the same starter theme as the
+**D15. A visual design of its own.** The demo started on the same starter theme as the
 ghost-job demo, so the two looked identical. It now has its own: a résumé-page mascot holding a
 highlighter, deep teal on paper with a deep-sea dark mode, and Fraunces (OFL), a soft serif that
 suits documents, for headings. The mascot and the hero illustration were made with a local image

@@ -27,7 +27,7 @@ export function HowItWorks() {
 	return (
 		<details className="group max-w-3xl rounded-3xl border bg-card px-7 py-5">
 			<summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
-				How it works: the AI reads, the code judges
+				How it works
 				<ChevronDown
 					aria-hidden="true"
 					className="size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"

@@ -40,7 +40,7 @@ function adviceLine(a: Advice): string {
 
 function sourceLine(source: ReportSource): string {
 	return source.mode === "recorded"
-		? `Offline demo: a replayed answer ${source.model} gave on ${source.recordedOn}.`
+		? `Recorded answer: a replayed answer ${source.model} gave on ${source.recordedOn}.`
 		: `A live answer from ${source.model}.`;
 }
 

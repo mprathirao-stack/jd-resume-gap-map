@@ -9,7 +9,7 @@ postings, each with a résumé that fits it and one that doesn't. Raw results: `
 - **48 of 49** quotes the model offered were found in the résumé (**98%**); the check threw out 1.
 - Résumés that fit: 42 of 43 kept (97.7%). Résumés that don't: 6 of 6 kept (100%).
 - The model also called 50 of 99 requirements gaps itself (no quote to check).
-- Cost: 24 model calls, 8,230 input and 6,263 output tokens, 244 neurons (the free allowance is 10,000 a day).
+- Cost: 24 model calls, 8,230 input and 6,263 output tokens, 244 neurons, Workers AI's billing unit (the free allowance is 10,000 a day).
 
 ## Each analysis
 

@@ -25,7 +25,7 @@ test("the sample shows every requirement with checked evidence and a score", asy
 		"9 requirements: 4 covered, 2 partly, 3 gaps",
 	);
 	await expect(page.getByText("64/100", { exact: true })).toBeVisible();
-	await expect(page.getByText(/Offline demo: this replays an answer/)).toBeVisible();
+	await expect(page.getByText(/Recorded answer: this replays the answer/)).toBeVisible();
 
 	const table = page.getByRole("table");
 	await expect(table.getByRole("row")).toHaveCount(10); // header + 9 requirements
@@ -74,7 +74,7 @@ test("How it works opens to explain the checks, and every page links to the sour
 	await open(page);
 	const steps = page.getByText("The code checks every quote.");
 	await expect(steps).toBeHidden();
-	await page.getByText("How it works: the AI reads, the code judges").click();
+	await page.getByText("How it works", { exact: true }).click();
 	await expect(steps).toBeVisible();
 	await expect(page.getByRole("link", { name: "Source code on GitHub" })).toHaveAttribute(
 		"href",
@@ -174,7 +174,7 @@ test("the theme button reaches dark mode", async ({ page }) => {
 
 test("an unknown address shows the not-found page", async ({ page }) => {
 	await open(page, "/no-such-page");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Not in the résumé");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
 	await page.getByRole("link", { name: "Back to the home page" }).click();
 	await expect(page).toHaveURL("/");
 });

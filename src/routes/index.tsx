@@ -27,9 +27,9 @@ function Home() {
 		<div className="mx-auto max-w-6xl space-y-12 px-6 py-14 md:py-20">
 			<header className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
 				<div>
-					<Eyebrow>Job fit, with evidence</Eyebrow>
+					<Eyebrow>Job description and résumé check</Eyebrow>
 					<h1 className="mt-4 text-balance font-display font-semibold text-4xl leading-[1.05] tracking-tight md:text-5xl lg:text-[3.5rem]">
-						See what a job asks for, and where the résumé proves it
+						See what a job asks for and where the résumé shows it
 					</h1>
 					<p className="mt-5 max-w-2xl text-lg text-muted-foreground leading-relaxed md:text-xl">
 						An AI lists the posting's requirements and suggests a match for each. Then the code checks that
