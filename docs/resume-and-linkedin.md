@@ -1,21 +1,21 @@
 # Résumé and LinkedIn text
 
-Every number below comes from this repository's code and tests. The sample data is fictional.
-Add the live link once it is deployed.
+Every number below comes from this repository's code, tests and measurement. The sample data is
+fictional. Live demo: [gapmap.mprathi.com](https://gapmap.mprathi.com).
 
 ## Résumé bullet
 
 **Short (one line):**
 
 > Built an open-source job-description-to-résumé gap analyzer (TypeScript, Cloudflare Workers AI)
-> where the AI extracts requirements and proposes matches, and code verifies every quoted piece of
-> evidence and computes an explainable score; measured on the live model, 48 of 49 quotes pass the
-> check with no invented evidence; 71 unit tests and 15 browser tests in CI.
+> in which the AI extracts requirements and proposes matches, and code checks every quote and
+> computes an explainable score. On 12 fictional analyses with the live model, 48 of 49 quotes
+> passed the check, with no invented evidence; 71 unit tests and 15 browser tests run in CI.
 
 **Longer (projects section):**
 
 > **JD-to-Résumé Gap Map** (open source, TypeScript · TanStack Start · Cloudflare Workers AI · zod)
-> - Designed an "AI reads, code judges" pipeline: an open model extracts must-have and
+> - Designed a pipeline in which an open model extracts must-have and
 >   nice-to-have requirements, and deterministic code verifies each quoted line against the
 >   résumé, downgrading invented evidence to a gap.
 > - Measured the check on the production model over 12 fictional analyses: no invented evidence;
@@ -31,7 +31,7 @@ Add the live link once it is deployed.
 
 ## LinkedIn "Featured" blurb
 
-> **JD-to-Résumé Gap Map: which requirements does this résumé really meet?**
+> **JD-to-Résumé Gap Map: checks which job requirements a résumé meets, with evidence**
 > Résumé match tools often let an AI decide on its own, and AIs invent evidence. I built a gap
 > map where the AI reads the job posting and proposes matches, and plain code checks every quote
 > against the résumé before it counts. Each requirement comes back covered, partly or gap, with

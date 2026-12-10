@@ -5,7 +5,7 @@ import type { AiSource } from "#/server/ai";
 export function SourceNote({ source }: { source: AiSource }) {
 	const text =
 		source.mode === "recorded"
-			? `Offline demo: this replays an answer ${source.model} gave for the sample on ${source.recordedOn}. The quote checks and the score above still ran just now.`
+			? `Recorded answer: this replays the answer ${source.model} gave for the sample on ${source.recordedOn}. The quote checks and the score above still ran just now.`
 			: `Live answer from ${source.model}. The quote checks and the score were worked out by the code.`;
 	return (
 		<p className="flex items-start gap-2 text-muted-foreground text-sm">

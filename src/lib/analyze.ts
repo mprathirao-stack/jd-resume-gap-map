@@ -135,7 +135,7 @@ export async function analyze(input: AnalyzeInput, ask: AskJson) {
 	);
 	if (extracted.requirements.length === 0) {
 		throw new AnalysisError(
-			"I couldn't find any requirements in that job description. Is it the full posting?",
+			"I couldn't find any requirements in that job description. Check that you pasted the full posting.",
 		);
 	}
 	const requirements: Requirement[] = extracted.requirements

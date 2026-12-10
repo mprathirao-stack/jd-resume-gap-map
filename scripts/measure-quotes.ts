@@ -101,7 +101,7 @@ const lines = [
 	`- **${summary.total.verified} of ${summary.total.offered}** quotes the model offered were found in the résumé (**${summary.passRatePct ?? "n/a"}%**); the check threw out ${summary.total.rejected}.`,
 	`- Résumés that fit: ${good.verified} of ${good.offered} kept (${pct(good.verified, good.offered)}). Résumés that don't: ${poor.verified} of ${poor.offered} kept (${pct(poor.verified, poor.offered)}).`,
 	`- The model also called ${summary.total.gaps} of ${summary.total.requirements} requirements gaps itself (no quote to check).`,
-	`- Cost: ${usage.calls} model calls, ${usage.promptTokens.toLocaleString("en-US")} input and ${usage.completionTokens.toLocaleString("en-US")} output tokens, ${neurons} neurons (the free allowance is 10,000 a day).`,
+	`- Cost: ${usage.calls} model calls, ${usage.promptTokens.toLocaleString("en-US")} input and ${usage.completionTokens.toLocaleString("en-US")} output tokens, ${neurons} neurons, Workers AI's billing unit (the free allowance is 10,000 a day).`,
 	"",
 	"## Each analysis",
 	"",
