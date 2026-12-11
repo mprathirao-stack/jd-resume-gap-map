@@ -26,7 +26,6 @@ makes the final call. The model pulls the requirements out of the posting and pr
 a quote for each. Plain code then checks every quote against the résumé, throws out the ones it
 can't find, and computes the score with rules anyone can read.
 
-
 ## What I decided
 
 | Decision                                                                                                                                                                                                                             | Why                                                                                                                                                                       | Trade-off                                                                                                                                |
