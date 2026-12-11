@@ -26,10 +26,6 @@ makes the final call. The model pulls the requirements out of the posting and pr
 a quote for each. Plain code then checks every quote against the résumé, throws out the ones it
 can't find, and computes the score with rules anyone can read.
 
-It speaks to **technical program and product roles in AI/ML platforms and applied AI**: human-in-the-loop
-design, guardrails on model output, schema validation, explainable scoring and cost limits on a public
-AI feature.
-
 ## What I decided
 
 | Decision                                                                                                                                                                                                                             | Why                                                                                                                                                                       | Trade-off                                                                                                                                |
@@ -155,7 +151,6 @@ See [`docs/roadmap.md`](docs/roadmap.md).
 - [`docs/decisions.md`](docs/decisions.md): the decision log
 - [`docs/roadmap.md`](docs/roadmap.md): milestones
 - [`docs/quote-measurement.md`](docs/quote-measurement.md): how often the live model's quotes pass the check
-- [`docs/resume-and-linkedin.md`](docs/resume-and-linkedin.md): résumé bullet and LinkedIn blurb
 
 ## License
 
